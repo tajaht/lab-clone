@@ -1,0 +1,30 @@
+# Python environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment secrets
+.env
+
+# Frontend generated files
+node_modules/
+.next/
+
+# Runtime artifacts
+workspace/
+
+# ML checkpoints
+checkpoints/
+
+# Large CAD assets
+assets/source_cad/
+assets/meshes/
+
+# Operating system files
+.DS_Store
+Thumbs.db
