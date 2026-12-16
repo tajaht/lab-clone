@@ -4,7 +4,11 @@ from labclone.compiler import (
     compile_component_to_mujoco,
 )
 
-from tests.fixtures.mujoco_component_fixtures import (
+# from tests.fixtures.mujoco_component_fixtures import (
+#     create_fixed_cube_scientific_component,
+# )
+
+from labclone.demo import (
     create_fixed_cube_scientific_component,
 )
 

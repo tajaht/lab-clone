@@ -1,4 +1,4 @@
-"""Small deterministic components used for MuJoCo validation."""
+"""Deterministic demonstration components for LabClone validation."""
 
 from pathlib import Path
 
@@ -15,17 +15,17 @@ from labclone.core import (
 
 
 def write_cube_visual_mesh_fixture(
-    mesh_file_path: str | Path,
+    visual_mesh_file_path: str | Path,
     *,
     half_extent_meters: float = 0.005,
 ) -> None:
     """Write a deterministic triangulated cube centered at the origin."""
 
-    mesh_file_path = Path(
-        mesh_file_path
+    visual_mesh_file_path = Path(
+        visual_mesh_file_path
     )
 
-    mesh_file_path.parent.mkdir(
+    visual_mesh_file_path.parent.mkdir(
         parents=True,
         exist_ok=True,
     )
@@ -66,7 +66,7 @@ def write_cube_visual_mesh_fixture(
     )
 
     write_obj(
-        mesh_file_path,
+        visual_mesh_file_path,
         cube_vertex_coordinates_meters,
         cube_triangle_vertex_indices,
     )
@@ -75,7 +75,7 @@ def write_cube_visual_mesh_fixture(
 def create_fixed_cube_scientific_component(
     component_artifact_directory: Path,
 ) -> ScientificComponent:
-    """Create the first fixed-geometry MuJoCo fixture."""
+    """Create a fixed cube component for simulator validation."""
 
     visual_mesh_reference = (
         "meshes/fixed_cube.obj"
@@ -89,9 +89,7 @@ def create_fixed_cube_scientific_component(
     return ScientificComponent(
         id="cmp_fixed_cube_fixture",
 
-        component_type=(
-            "mujoco_test_fixture"
-        ),
+        component_type="mujoco_test_fixture",
 
         bodies=[
             RigidBody(
@@ -103,7 +101,7 @@ def create_fixed_cube_scientific_component(
 
                 local_transform=Transform(),
 
-                # Test-only values.
+                # Test-only physical parameters.
                 mass=0.1,
 
                 inertia=[
@@ -115,9 +113,7 @@ def create_fixed_cube_scientific_component(
         ],
 
         metadata={
-            "physical_parameters_are_test_only": (
-                True
-            )
+            "physical_parameters_are_test_only": True
         },
     )
 
@@ -125,7 +121,7 @@ def create_fixed_cube_scientific_component(
 def create_prismatic_slider_scientific_component(
     component_artifact_directory: Path,
 ) -> ScientificComponent:
-    """Create a simple manually articulated single-axis slider."""
+    """Create a manually articulated single-axis slider fixture."""
 
     base_visual_mesh_reference = (
         "meshes/slider_base.obj"
@@ -138,23 +134,19 @@ def create_prismatic_slider_scientific_component(
     write_cube_visual_mesh_fixture(
         component_artifact_directory
         / base_visual_mesh_reference,
-
         half_extent_meters=0.010,
     )
 
     write_cube_visual_mesh_fixture(
         component_artifact_directory
         / carriage_visual_mesh_reference,
-
         half_extent_meters=0.005,
     )
 
     return ScientificComponent(
         id="cmp_prismatic_slider_fixture",
 
-        component_type=(
-            "single_axis_slider"
-        ),
+        component_type="single_axis_slider",
 
         bodies=[
             RigidBody(
@@ -166,7 +158,7 @@ def create_prismatic_slider_scientific_component(
 
                 local_transform=Transform(),
 
-                # Test-only values.
+                # Test-only physical parameters.
                 mass=1.0,
 
                 inertia=[
@@ -191,7 +183,7 @@ def create_prismatic_slider_scientific_component(
                     )
                 ),
 
-                # Test-only values.
+                # Test-only physical parameters.
                 mass=0.1,
 
                 inertia=[
