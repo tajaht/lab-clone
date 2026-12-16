@@ -25,3 +25,8 @@ from .export_ml import (
     export_ml_input_package,
     MLInputExportError,
 )
+
+from .collision import (
+    CollisionGeometryGenerationError,
+    generate_axis_aligned_box_collision_meshes,
+)
