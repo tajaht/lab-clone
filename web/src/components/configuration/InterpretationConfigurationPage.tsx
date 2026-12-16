@@ -749,14 +749,17 @@ function ExperimentConfigurationPanel({
           />
         </ConfigurationSection>
 
-        <button
-          type="button"
-          disabled
-          title="Experiment execution will be enabled after the AFM and backend contracts are connected."
-          className="w-full rounded-full bg-[var(--text-primary)] px-5 py-3 text-sm font-semibold text-white opacity-40"
+        <Link
+        href="/run"
+        className="flex w-full items-center justify-center rounded-full border border-[var(--accent)] bg-white px-5 py-3 text-sm font-semibold text-[var(--accent-strong)] transition hover:bg-[var(--accent-soft)]"
         >
-          Run Experiment →
-        </button>
+        Preview Running Mode →
+        </Link>
+
+        <p className="text-center text-[10px] leading-4 text-[var(--text-tertiary)]">
+        Opens the frontend monitoring presentation
+        fixture without executing an AFM experiment.
+        </p>
       </div>
     </aside>
   );
