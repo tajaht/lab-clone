@@ -12,19 +12,26 @@ import {
   useState,
 } from "react";
 
+interface HardwareImportDropzoneProps {
+  selectedHardwareFile: File | null;
+  onSelectedHardwareFileChange: (
+    selectedHardwareFile: File | null,
+  ) => void;
+  onContinueToHardwareSetup: () => void;
+}
+
 const supportedHardwareFileExtensions = [
   ".step",
   ".stp",
 ];
 
-export function HardwareImportDropzone() {
+export function HardwareImportDropzone({
+  selectedHardwareFile,
+  onSelectedHardwareFileChange,
+  onContinueToHardwareSetup,
+}: HardwareImportDropzoneProps) {
   const hardwareFileInputReference =
     useRef<HTMLInputElement | null>(null);
-
-  const [
-    selectedHardwareFile,
-    setSelectedHardwareFile,
-  ] = useState<File | null>(null);
 
   const [
     isHardwareFileBeingDraggedOverDropzone,
@@ -51,14 +58,19 @@ export function HardwareImportDropzone() {
       );
 
     if (!hasSupportedHardwareFileExtension) {
-      setSelectedHardwareFile(null);
+      onSelectedHardwareFileChange(null);
+
       setHardwareFileValidationMessage(
         "LabClone currently accepts STEP hardware files with .step or .stp extensions.",
       );
+
       return;
     }
 
-    setSelectedHardwareFile(candidateHardwareFile);
+    onSelectedHardwareFileChange(
+      candidateHardwareFile,
+    );
+
     setHardwareFileValidationMessage(null);
   }
 
@@ -99,7 +111,7 @@ export function HardwareImportDropzone() {
   }
 
   function clearSelectedHardwareFile() {
-    setSelectedHardwareFile(null);
+    onSelectedHardwareFileChange(null);
     setHardwareFileValidationMessage(null);
 
     if (hardwareFileInputReference.current) {
@@ -120,12 +132,14 @@ export function HardwareImportDropzone() {
       <div
         onDragEnter={(event) => {
           event.preventDefault();
+
           setIsHardwareFileBeingDraggedOverDropzone(
             true,
           );
         }}
         onDragOver={(event) => {
           event.preventDefault();
+
           setIsHardwareFileBeingDraggedOverDropzone(
             true,
           );
@@ -147,7 +161,7 @@ export function HardwareImportDropzone() {
           <UploadCloud className="h-6 w-6" />
         </div>
 
-        <h2 className="mt-6 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+        <h2 className="mt-6 text-xl font-semibold tracking-[-0.02em]">
           Drop STEP file here
         </h2>
 
@@ -178,35 +192,47 @@ export function HardwareImportDropzone() {
       ) : null}
 
       {selectedHardwareFile ? (
-        <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-[var(--panel-border)] bg-white px-4 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-              <FileBox className="h-5 w-5" />
+        <>
+          <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-[var(--panel-border)] bg-white px-4 py-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                <FileBox className="h-5 w-5" />
+              </div>
+
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium">
+                  {selectedHardwareFile.name}
+                </p>
+
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  {formatHardwareFileSize(
+                    selectedHardwareFile.size,
+                  )}
+                </p>
+              </div>
             </div>
 
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-[var(--text-primary)]">
-                {selectedHardwareFile.name}
-              </p>
-
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                {formatHardwareFileSize(
-                  selectedHardwareFile.size,
-                )}
-              </p>
-            </div>
+            <button
+              type="button"
+              aria-label="Remove selected hardware file"
+              title="Remove selected hardware file"
+              onClick={clearSelectedHardwareFile}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)]"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            aria-label="Remove selected hardware file"
-            title="Remove selected hardware file"
-            onClick={clearSelectedHardwareFile}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+          <div className="mt-6 flex justify-end">
+            <button
+              type="button"
+              onClick={onContinueToHardwareSetup}
+              className="rounded-full bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            >
+              Continue to Hardware Setup
+            </button>
+          </div>
+        </>
       ) : null}
 
       <div className="mt-5 text-center">
@@ -216,19 +242,6 @@ export function HardwareImportDropzone() {
           when the hardware import backend is connected.
         </p>
       </div>
-
-      {selectedHardwareFile ? (
-        <div className="mt-6 flex justify-end">
-          <button
-            type="button"
-            disabled
-            title="Hardware parsing will be enabled when the LabClone import API is integrated."
-            className="rounded-full bg-[var(--text-primary)] px-5 py-2.5 text-sm font-semibold text-white opacity-45"
-          >
-            Prepare Hardware
-          </button>
-        </div>
-      ) : null}
     </div>
   );
 }

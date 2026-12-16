@@ -128,14 +128,12 @@ export function LabCloneLandingPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                disabled
-                title="Engineering Workspace will be enabled in a later milestone."
-                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#07130f] opacity-80"
+              <Link
+                href="/workspace"
+                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#07130f] transition hover:bg-[#1ab994]"
               >
                 Open Workspace
-              </button>
+              </Link>
 
               <Link
                 href="/import"
@@ -146,8 +144,8 @@ export function LabCloneLandingPage() {
             </div>
 
             <p className="mt-4 text-xs leading-5 text-[var(--hero-muted)]">
-              Engineering Workspace access will be enabled as its
-              corresponding LabClone workflow is implemented.
+              Hardware import and Engineering Workspace previews are available;
+              backend integration will progressively replace presentation fixtures.
             </p>
           </div>
 

@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
-import { HardwareImportDropzone } from "@/components/import/HardwareImportDropzone";
+import { HardwareImportWorkflow } from "@/components/import/HardwareImportWorkflow";
 
 export function HardwareImportPage() {
   return (
@@ -17,7 +17,7 @@ export function HardwareImportPage() {
               href="/"
               aria-label="Return to LabClone home"
               title="Return to LabClone home"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--panel-border)] text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--panel-border)] text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)]"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
@@ -53,30 +53,8 @@ export function HardwareImportPage() {
         </div>
       </header>
 
-      <section className="mx-auto flex min-h-[calc(100vh-74px)] max-w-[1500px] items-center justify-center px-6 py-16 lg:px-10">
-        <div className="w-full">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-              Hardware setup
-            </p>
-
-            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
-              Import Scientific Hardware
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[var(--text-secondary)]">
-              Begin with the physical geometry of
-              the scientific instrument. LabClone
-              will use the imported assembly as the
-              starting point for mechanical
-              interpretation and simulation.
-            </p>
-          </div>
-
-          <div className="flex justify-center">
-            <HardwareImportDropzone />
-          </div>
-        </div>
+      <section className="mx-auto flex min-h-[calc(100vh-74px)] max-w-[1500px] items-center px-6 py-10 lg:px-10">
+        <HardwareImportWorkflow />
       </section>
     </main>
   );
