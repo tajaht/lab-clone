@@ -22,6 +22,8 @@ JOINT_TYPE_NAME_BY_INDEX: dict[int, str] = {
     ProceduralJointType.REVOLUTE: "revolute",
 }
 
+PROCEDURAL_GEOMETRY_FAMILY_COUNT = 2
+
 
 def _sample_cuboid_surface_points(
     random_generator: np.random.Generator,
@@ -364,6 +366,332 @@ def _generate_fixed_joint_geometry(
         False,
     )
 
+def _generate_fixed_bracket_geometry(
+    random_generator: np.random.Generator,
+    points_per_part: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
+    """Generate a rigid bracket-and-mounted-block assembly."""
+
+    base_plate_point_count = int(
+        points_per_part * 0.60
+    )
+
+    upright_support_point_count = (
+        points_per_part
+        - base_plate_point_count
+    )
+
+    base_length = random_generator.uniform(
+        0.90,
+        1.30,
+    )
+
+    base_width = random_generator.uniform(
+        0.70,
+        1.00,
+    )
+
+    parent_base_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=base_plate_point_count,
+            cuboid_dimensions=(
+                base_length,
+                base_width,
+                0.16,
+            ),
+            cuboid_center=(
+                0.0,
+                0.0,
+                0.0,
+            ),
+        )
+    )
+
+    parent_upright_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                upright_support_point_count
+            ),
+            cuboid_dimensions=(
+                0.18,
+                base_width * 0.75,
+                0.62,
+            ),
+            cuboid_center=(
+                -base_length * 0.33,
+                0.0,
+                0.31,
+            ),
+        )
+    )
+
+    parent_part_point_cloud = np.concatenate(
+        (
+            parent_base_point_cloud,
+            parent_upright_point_cloud,
+        ),
+        axis=0,
+    )
+
+    child_part_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=points_per_part,
+            cuboid_dimensions=(
+                random_generator.uniform(
+                    0.35,
+                    0.55,
+                ),
+                random_generator.uniform(
+                    0.35,
+                    0.55,
+                ),
+                random_generator.uniform(
+                    0.30,
+                    0.48,
+                ),
+            ),
+            cuboid_center=(
+                -base_length * 0.18,
+                0.0,
+                0.42,
+            ),
+        )
+    )
+
+    ground_truth_joint_axis = np.zeros(
+        3,
+        dtype=np.float64,
+    )
+
+    return (
+        parent_part_point_cloud,
+        child_part_point_cloud,
+        ground_truth_joint_axis,
+        False,
+    )
+
+def _generate_prismatic_stage_geometry(
+    random_generator: np.random.Generator,
+    points_per_part: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
+    """
+    Generate a CAD-like linear stage with base, guide rails,
+    and a translated carriage.
+    """
+
+    base_point_count = int(
+        points_per_part * 0.40
+    )
+
+    first_rail_point_count = int(
+        points_per_part * 0.30
+    )
+
+    second_rail_point_count = (
+        points_per_part
+        - base_point_count
+        - first_rail_point_count
+    )
+
+    stage_length = random_generator.uniform(
+        1.20,
+        1.80,
+    )
+
+    stage_width = random_generator.uniform(
+        0.65,
+        0.95,
+    )
+
+    rail_separation = random_generator.uniform(
+        0.30,
+        0.48,
+    )
+
+    parent_base_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=base_point_count,
+            cuboid_dimensions=(
+                stage_length,
+                stage_width,
+                0.14,
+            ),
+            cuboid_center=(
+                0.0,
+                0.0,
+                0.0,
+            ),
+        )
+    )
+
+    first_guide_rail_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                first_rail_point_count
+            ),
+            cuboid_dimensions=(
+                stage_length * 0.92,
+                0.09,
+                0.14,
+            ),
+            cuboid_center=(
+                0.0,
+                rail_separation / 2.0,
+                0.14,
+            ),
+        )
+    )
+
+    second_guide_rail_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                second_rail_point_count
+            ),
+            cuboid_dimensions=(
+                stage_length * 0.92,
+                0.09,
+                0.14,
+            ),
+            cuboid_center=(
+                0.0,
+                -rail_separation / 2.0,
+                0.14,
+            ),
+        )
+    )
+
+    parent_part_point_cloud = np.concatenate(
+        (
+            parent_base_point_cloud,
+            first_guide_rail_point_cloud,
+            second_guide_rail_point_cloud,
+        ),
+        axis=0,
+    )
+
+    carriage_position_along_stage = (
+        random_generator.uniform(
+            low=-stage_length * 0.25,
+            high=stage_length * 0.25,
+        )
+    )
+
+    carriage_body_point_count = int(
+        points_per_part * 0.70
+    )
+
+    first_guide_block_point_count = int(
+        points_per_part * 0.15
+    )
+
+    second_guide_block_point_count = (
+        points_per_part
+        - carriage_body_point_count
+        - first_guide_block_point_count
+    )
+
+    carriage_length = (
+        random_generator.uniform(
+            0.32,
+            0.55,
+        )
+    )
+
+    carriage_width = (
+        stage_width * random_generator.uniform(
+            0.55,
+            0.75,
+        )
+    )
+
+    carriage_body_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                carriage_body_point_count
+            ),
+            cuboid_dimensions=(
+                carriage_length,
+                carriage_width,
+                0.20,
+            ),
+            cuboid_center=(
+                carriage_position_along_stage,
+                0.0,
+                0.29,
+            ),
+        )
+    )
+
+    first_carriage_guide_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                first_guide_block_point_count
+            ),
+            cuboid_dimensions=(
+                carriage_length * 0.70,
+                0.11,
+                0.10,
+            ),
+            cuboid_center=(
+                carriage_position_along_stage,
+                rail_separation / 2.0,
+                0.19,
+            ),
+        )
+    )
+
+    second_carriage_guide_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                second_guide_block_point_count
+            ),
+            cuboid_dimensions=(
+                carriage_length * 0.70,
+                0.11,
+                0.10,
+            ),
+            cuboid_center=(
+                carriage_position_along_stage,
+                -rail_separation / 2.0,
+                0.19,
+            ),
+        )
+    )
+
+    child_part_point_cloud = np.concatenate(
+        (
+            carriage_body_point_cloud,
+            first_carriage_guide_point_cloud,
+            second_carriage_guide_point_cloud,
+        ),
+        axis=0,
+    )
+
+    ground_truth_joint_axis = np.asarray(
+        [
+            1.0,
+            0.0,
+            0.0,
+        ],
+        dtype=np.float64,
+    )
+
+    return (
+        parent_part_point_cloud,
+        child_part_point_cloud,
+        ground_truth_joint_axis,
+        True,
+    )
+
 
 def _generate_prismatic_joint_geometry(
     random_generator: np.random.Generator,
@@ -510,6 +838,169 @@ def _generate_revolute_joint_geometry(
         True,
     )
 
+def _generate_revolute_bracket_geometry(
+    random_generator: np.random.Generator,
+    points_per_part: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
+    """Generate a pivot bracket and rotating arm."""
+
+    parent_support_point_count = int(
+        points_per_part * 0.60
+    )
+
+    parent_pivot_point_count = (
+        points_per_part
+        - parent_support_point_count
+    )
+
+    pivot_radius = random_generator.uniform(
+        0.10,
+        0.18,
+    )
+
+    parent_support_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=(
+                parent_support_point_count
+            ),
+            cuboid_dimensions=(
+                random_generator.uniform(
+                    0.55,
+                    0.80,
+                ),
+                random_generator.uniform(
+                    0.55,
+                    0.80,
+                ),
+                random_generator.uniform(
+                    0.28,
+                    0.42,
+                ),
+            ),
+            cuboid_center=(
+                -0.25,
+                0.0,
+                0.0,
+            ),
+        )
+    )
+
+    parent_pivot_point_cloud = (
+        _sample_cylinder_surface_points_along_y_axis(
+            random_generator=random_generator,
+            point_count=(
+                parent_pivot_point_count
+            ),
+            cylinder_radius=(
+                pivot_radius
+            ),
+            cylinder_length=(
+                random_generator.uniform(
+                    0.40,
+                    0.62,
+                )
+            ),
+            cylinder_center=(
+                0.0,
+                0.0,
+                0.12,
+            ),
+        )
+    )
+
+    parent_part_point_cloud = np.concatenate(
+        (
+            parent_support_point_cloud,
+            parent_pivot_point_cloud,
+        ),
+        axis=0,
+    )
+
+    child_arm_point_count = int(
+        points_per_part * 0.72
+    )
+
+    child_pivot_point_count = (
+        points_per_part
+        - child_arm_point_count
+    )
+
+    arm_length = random_generator.uniform(
+        0.70,
+        1.10,
+    )
+
+    child_arm_point_cloud = (
+        _sample_cuboid_surface_points(
+            random_generator=random_generator,
+            point_count=child_arm_point_count,
+            cuboid_dimensions=(
+                arm_length,
+                random_generator.uniform(
+                    0.14,
+                    0.24,
+                ),
+                random_generator.uniform(
+                    0.12,
+                    0.22,
+                ),
+            ),
+            cuboid_center=(
+                arm_length / 2.0,
+                0.0,
+                0.12,
+            ),
+        )
+    )
+
+    child_pivot_point_cloud = (
+        _sample_cylinder_surface_points_along_y_axis(
+            random_generator=random_generator,
+            point_count=(
+                child_pivot_point_count
+            ),
+            cylinder_radius=(
+                pivot_radius * 0.82
+            ),
+            cylinder_length=(
+                random_generator.uniform(
+                    0.34,
+                    0.54,
+                )
+            ),
+            cylinder_center=(
+                0.0,
+                0.0,
+                0.12,
+            ),
+        )
+    )
+
+    child_part_point_cloud = np.concatenate(
+        (
+            child_arm_point_cloud,
+            child_pivot_point_cloud,
+        ),
+        axis=0,
+    )
+
+    ground_truth_joint_axis = np.asarray(
+        [
+            0.0,
+            1.0,
+            0.0,
+        ],
+        dtype=np.float64,
+    )
+
+    return (
+        parent_part_point_cloud,
+        child_part_point_cloud,
+        ground_truth_joint_axis,
+        True,
+    )
+
 
 class ProceduralArticulationDataset(Dataset):
     """
@@ -590,44 +1081,59 @@ class ProceduralArticulationDataset(Dataset):
             )
         )
 
+        procedural_geometry_family_index = (
+            (
+                sample_index
+                // len(ProceduralJointType)
+            )
+            % PROCEDURAL_GEOMETRY_FAMILY_COUNT
+        )
+
         if (
             ground_truth_joint_type
             == ProceduralJointType.FIXED
         ):
-            (
-                parent_part_point_cloud,
-                child_part_point_cloud,
-                ground_truth_joint_axis,
-                has_ground_truth_joint_axis,
-            ) = _generate_fixed_joint_geometry(
-                random_generator=sample_random_generator,
-                points_per_part=self.points_per_part,
-            )
+            if procedural_geometry_family_index == 0:
+                geometry_generator = (
+                    _generate_fixed_joint_geometry
+                )
+            else:
+                geometry_generator = (
+                    _generate_fixed_bracket_geometry
+                )
 
         elif (
             ground_truth_joint_type
             == ProceduralJointType.PRISMATIC
         ):
-            (
-                parent_part_point_cloud,
-                child_part_point_cloud,
-                ground_truth_joint_axis,
-                has_ground_truth_joint_axis,
-            ) = _generate_prismatic_joint_geometry(
-                random_generator=sample_random_generator,
-                points_per_part=self.points_per_part,
-            )
+            if procedural_geometry_family_index == 0:
+                geometry_generator = (
+                    _generate_prismatic_joint_geometry
+                )
+            else:
+                geometry_generator = (
+                    _generate_prismatic_stage_geometry
+                )
 
         else:
-            (
-                parent_part_point_cloud,
-                child_part_point_cloud,
-                ground_truth_joint_axis,
-                has_ground_truth_joint_axis,
-            ) = _generate_revolute_joint_geometry(
-                random_generator=sample_random_generator,
-                points_per_part=self.points_per_part,
-            )
+            if procedural_geometry_family_index == 0:
+                geometry_generator = (
+                    _generate_revolute_joint_geometry
+                )
+            else:
+                geometry_generator = (
+                    _generate_revolute_bracket_geometry
+                )
+
+        (
+            parent_part_point_cloud,
+            child_part_point_cloud,
+            ground_truth_joint_axis,
+            has_ground_truth_joint_axis,
+        ) = geometry_generator(
+            random_generator=sample_random_generator,
+            points_per_part=self.points_per_part,
+        )
 
         global_rotation_matrix = (
             _generate_random_rotation_matrix(
@@ -745,6 +1251,12 @@ class ProceduralArticulationDataset(Dataset):
                 torch.tensor(
                     has_ground_truth_joint_axis,
                     dtype=torch.bool,
+                )
+            ),
+            "procedural_geometry_family_index": (
+                torch.tensor(
+                    procedural_geometry_family_index,
+                    dtype=torch.long,
                 )
             ),
         }

@@ -250,3 +250,32 @@ def test_fixed_sample_does_not_claim_articulation_axis():
         ],
         torch.zeros(3),
     )
+
+def test_procedural_dataset_cycles_geometry_families():
+    procedural_articulation_dataset = (
+        ProceduralArticulationDataset(
+            sample_count=6,
+            points_per_part=64,
+            random_seed=700,
+        )
+    )
+
+    generated_geometry_family_indices = [
+        int(
+            procedural_articulation_dataset[
+                sample_index
+            ][
+                "procedural_geometry_family_index"
+            ]
+        )
+        for sample_index in range(6)
+    ]
+
+    assert generated_geometry_family_indices == [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+    ]

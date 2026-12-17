@@ -43,17 +43,17 @@ class ArticulationBaselineTrainingConfiguration:
 
     best_checkpoint_path: str = (
         "checkpoints/"
-        "articulation_baseline_symmetric_v002_best.pt"
+        "articulation_baseline_symmetric_v003_best.pt"
     )
 
     latest_checkpoint_path: str = (
         "checkpoints/"
-        "articulation_baseline_symmetric_v002_latest.pt"
+        "articulation_baseline_symmetric_v003_latest.pt"
     )
 
     training_history_path: str = (
         "workspace/ml_training/"
-        "articulation_baseline_symmetric_v002/"
+        "articulation_baseline_symmetric_v003/"
         "history.json"
     )
 
