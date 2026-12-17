@@ -7,6 +7,10 @@ from labclone.capabilities.afm.contact import (
     calculate_effective_elastic_modulus_pascals,
     calculate_hertz_contact_force_newtons,
 )
+from labclone.capabilities.afm.feedback import (
+    SinglePointAFMForceFeedbackResult,
+    run_single_point_afm_force_feedback,
+)
 from labclone.capabilities.afm.pid import PIDController
 from labclone.capabilities.afm.sample import (
     AFMSampleState,
@@ -21,9 +25,11 @@ __all__ = [
     "AFMSampleState",
     "FirstOrderZScanner",
     "PIDController",
+    "SinglePointAFMForceFeedbackResult",
     "calculate_effective_elastic_modulus_pascals",
     "calculate_hertz_contact_force_newtons",
     "calculate_quasi_static_cantilever_deflection_meters",
     "create_step_edge_afm_sample_state",
     "create_uniform_afm_sample_state",
+    "run_single_point_afm_force_feedback",
 ]
