@@ -4,6 +4,37 @@ export interface BackendHealthResponse {
   edu_afm_artifacts_available: boolean;
 }
 
+export interface ArticulationPredictionResponse {
+  parent_part: string;
+  child_part: string;
+
+  joint_type:
+    | "fixed"
+    | "prismatic"
+    | "revolute";
+
+  axis:
+    | [number, number, number]
+    | null;
+
+  axis_coordinate_frame:
+    | string
+    | null;
+
+  confidence: number;
+
+  model_name: string;
+  checkpoint: string;
+}
+
+
+export interface ArticulationPredictionSetResponse {
+  component_id: string;
+
+  predictions:
+    ArticulationPredictionResponse[];
+}
+
 export interface AFMStepEdgeSampleConfigurationRequest {
   scan_width_meters: number;
   scan_height_meters: number;

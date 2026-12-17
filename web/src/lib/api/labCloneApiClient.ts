@@ -5,6 +5,7 @@ import type {
   ExperimentRunResponse,
   RunDatasetResponse,
   RunSummaryResponse,
+  ArticulationPredictionSetResponse,
 } from "@/lib/api/contracts";
 
 const labCloneApiBaseUrl =
@@ -16,6 +17,19 @@ export async function fetchBackendHealth():
   Promise<BackendHealthResponse> {
   return fetchJson<BackendHealthResponse>(
     "/health",
+    {
+      method: "GET",
+    },
+  );
+}
+
+export async function fetchArticulationPrediction(
+  componentIdentifier: string,
+): Promise<ArticulationPredictionSetResponse> {
+  return fetchJson<ArticulationPredictionSetResponse>(
+    `/ml/articulation/${encodeURIComponent(
+      componentIdentifier,
+    )}`,
     {
       method: "GET",
     },

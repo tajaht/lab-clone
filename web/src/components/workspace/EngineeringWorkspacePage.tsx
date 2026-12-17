@@ -13,6 +13,7 @@ import { useState } from "react";
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
 import { EngineeringWorkspaceViewport } from "@/components/workspace/EngineeringWorkspaceViewport";
 import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
+import { ArticulationPredictionPanel } from "@/components/ml/ArticulationPredictionPanel";
 
 interface PreviewWorkspaceComponent {
   componentIdentifier: string;
@@ -145,7 +146,7 @@ export function EngineeringWorkspacePage() {
 
             <div className="hidden items-center gap-2 md:flex">
                 <ConnectionStatusBadge
-                connectionLabel="Jetson"
+                connectionLabel="Jetson Live"
                 connectionStatus="not-connected"
                 />
 
@@ -159,10 +160,15 @@ export function EngineeringWorkspacePage() {
 
       <section className="mx-auto max-w-[1600px] px-6 py-6">
         <div className="mb-4 rounded-xl border border-[#cdd8d4] bg-[#f8fbfa] px-4 py-3 text-xs leading-5 text-[var(--text-secondary)]">
-          Engineering Workspace is currently using explicit frontend
-          presentation fixtures. Mechanical interpretation values are
-          not yet Jetson predictions.
+          EDU-AFM hierarchy and mechanical values in this workspace
+            remain explicit presentation fixtures. The Track B evidence
+            below is a separate persisted Jetson articulation prediction
+            for cmp_cad_stage and is not the reviewed EDU-AFM mechanism.
         </div>
+
+        <ArticulationPredictionPanel
+            componentIdentifier="cmp_cad_stage"
+            />
 
         <div className="overflow-x-auto rounded-2xl border border-[var(--panel-border)] bg-white shadow-sm">
           <div

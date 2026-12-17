@@ -11,6 +11,11 @@ from fastapi.middleware.cors import (
 from labclone.integration.edu_afm_artifacts import (
     EduAfmArtifactPaths,
 )
+
+from labclone.ml.contracts import (
+    ArticulationPredictionSet,
+)
+
 from labclone.server.contracts import (
     BackendHealthResponse,
 )
@@ -108,6 +113,76 @@ def create_labclone_api_application(
                 .required_artifacts_exist()
             )
         )
+
+    @api_application.get(
+        "/ml/articulation/{component_id}",
+        response_model=(
+            ArticulationPredictionSet
+        ),
+        tags=["ml"],
+    )
+    def read_articulation_prediction(
+        component_id: str,
+    ) -> ArticulationPredictionSet:
+        ml_prediction_root = (
+            server_settings
+            .workspace_root
+            / "ml_predictions"
+        ).resolve()
+
+        articulation_prediction_path = (
+            ml_prediction_root
+            / component_id
+            / "articulation.json"
+        ).resolve()
+
+        if (
+            ml_prediction_root
+            not in articulation_prediction_path.parents
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Invalid component identifier "
+                    "for ML prediction lookup."
+                ),
+            )
+
+        if (
+            not articulation_prediction_path
+            .is_file()
+        ):
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    "No persisted articulation "
+                    f"prediction found for {component_id}."
+                ),
+            )
+
+        try:
+            return (
+                ArticulationPredictionSet
+                .model_validate_json(
+                    articulation_prediction_path
+                    .read_text(
+                        encoding="utf-8",
+                    )
+                )
+            )
+
+        except (
+            OSError,
+            ValueError,
+        ) as error:
+            raise HTTPException(
+                status_code=500,
+                detail=(
+                    "Persisted articulation "
+                    "prediction could not be loaded: "
+                    f"{error}"
+                ),
+            ) from error
 
     @api_application.post(
         "/experiments",
