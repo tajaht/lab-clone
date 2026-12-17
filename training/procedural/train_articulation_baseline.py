@@ -392,7 +392,7 @@ def save_training_checkpoint(
     torch.save(
         {
             "model_name": (
-                "articulation_baseline_symmetric_v002"
+                "articulation_baseline_symmetric_v003"
             ),
             "completed_epoch_number": (
                 completed_epoch_number
@@ -435,7 +435,7 @@ def save_training_history(
 
     training_history_document = {
         "model_name": (
-            "articulation_baseline_symmetric_v002"
+            "articulation_baseline_symmetric_v003"
         ),
         "git_commit_hash": git_commit_hash,
         "training_configuration": asdict(
