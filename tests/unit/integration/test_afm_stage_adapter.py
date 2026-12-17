@@ -62,7 +62,7 @@ def test_stage_adapter_rejects_position_outside_edu_afm_fine_scan_range() -> Non
         )
 
 
-def test_stage_adapter_returns_hwm003_component_translation_when_reader_is_available() -> None:
+def test_stage_adapter_returns_hwm003_world_position_when_reader_is_available() -> None:
     stage_adapter = TrackAAFMStageAdapter(
         stage_joint_identifiers=AFMStageJointIdentifiers(
             x_joint_identifier="joint_x",
@@ -70,8 +70,7 @@ def test_stage_adapter_returns_hwm003_component_translation_when_reader_is_avail
             z_joint_identifier="joint_z",
         ),
         write_joint_positions_by_identifier=lambda _: None,
-        update_forward_kinematics=lambda: None,
-        read_body_translation_meters=(
+        read_body_world_position_meters=(
             lambda body_identifier: (
                 4.0e-6,
                 2.0e-6,
@@ -89,7 +88,22 @@ def test_stage_adapter_returns_hwm003_component_translation_when_reader_is_avail
     )
 
     assert (
-        stage_pose.hwm003_component_translation_meters
+        stage_pose.hwm003_world_position_meters
+        == (
+            4.0e-6,
+            2.0e-6,
+            3.0e-6,
+        )
+    )
+
+    stage_pose = stage_adapter.set_position(
+        x_position_meters=4.0e-6,
+        y_position_meters=-3.0e-6,
+        z_position_meters=2.0e-6,
+    )
+
+    assert (
+        stage_pose.hwm003_world_position_meters
         == (
             4.0e-6,
             2.0e-6,

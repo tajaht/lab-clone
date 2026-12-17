@@ -9,7 +9,7 @@ EDU_AFM_SAMPLE_SUPPORT_BODY_IDENTIFIER = "part_0036"
 
 
 class AFMStageTravelLimitError(ValueError):
-    """Raised when a requested AFM stage position exceeds the hardware range."""
+    """Raised when a requested AFM stage position exceeds its limits."""
 
 
 @dataclass(frozen=True)
@@ -41,25 +41,21 @@ class AFMStageTravelLimits:
     def edu_afm_fine_scan_limits(
         cls,
     ) -> "AFMStageTravelLimits":
+        minimum_position_meters = (
+            THORLABS_EDU_AFM_FINE_SCAN_MINIMUM_POSITION_METERS
+        )
+
+        maximum_position_meters = (
+            THORLABS_EDU_AFM_FINE_SCAN_MAXIMUM_POSITION_METERS
+        )
+
         return cls(
-            minimum_x_position_meters=(
-                THORLABS_EDU_AFM_FINE_SCAN_MINIMUM_POSITION_METERS
-            ),
-            maximum_x_position_meters=(
-                THORLABS_EDU_AFM_FINE_SCAN_MAXIMUM_POSITION_METERS
-            ),
-            minimum_y_position_meters=(
-                THORLABS_EDU_AFM_FINE_SCAN_MINIMUM_POSITION_METERS
-            ),
-            maximum_y_position_meters=(
-                THORLABS_EDU_AFM_FINE_SCAN_MAXIMUM_POSITION_METERS
-            ),
-            minimum_z_position_meters=(
-                THORLABS_EDU_AFM_FINE_SCAN_MINIMUM_POSITION_METERS
-            ),
-            maximum_z_position_meters=(
-                THORLABS_EDU_AFM_FINE_SCAN_MAXIMUM_POSITION_METERS
-            ),
+            minimum_x_position_meters=minimum_position_meters,
+            maximum_x_position_meters=maximum_position_meters,
+            minimum_y_position_meters=minimum_position_meters,
+            maximum_y_position_meters=maximum_position_meters,
+            minimum_z_position_meters=minimum_position_meters,
+            maximum_z_position_meters=maximum_position_meters,
         )
 
 
@@ -67,7 +63,7 @@ class AFMStageTravelLimits:
 class AFMStagePose:
     logical_afm_position: AFMStagePosition
 
-    hwm003_component_translation_meters: (
+    hwm003_world_position_meters: (
         tuple[float, float, float] | None
     )
 
@@ -77,12 +73,7 @@ JointPositionWriter = Callable[
     None,
 ]
 
-ForwardKinematicsUpdater = Callable[
-    [],
-    None,
-]
-
-BodyTranslationReader = Callable[
+BodyWorldPositionReader = Callable[
     [str],
     tuple[float, float, float],
 ]
@@ -90,20 +81,19 @@ BodyTranslationReader = Callable[
 
 class TrackAAFMStageAdapter:
     """
-    Connect logical AFM XYZ positions to Track A's articulated stage runtime.
+    Connect logical AFM XYZ coordinates to Track A stage state.
 
-    This integration layer deliberately does not know MuJoCo qpos indices.
+    The adapter works entirely with LabClone joint and body identifiers.
+    It never knows or hard-codes MuJoCo qpos array indices.
 
-    The concrete Track A binding must supply an identifier-based writer using
-    Track A's compiled joint mappings.
+    Logical coordinate convention:
 
-    Coordinate rule:
-        logical AFM +X -> Track A logical +X
-        logical AFM +Y -> Track A logical +Y
-        logical AFM +Z -> Track A logical +Z
+        AFM +X -> Track A logical +X
+        AFM +Y -> Track A logical +Y
+        AFM +Z -> Track A logical +Z
 
-    Track A already encodes the component-frame physical directions, including
-    the fact that its logical +Y joint moves along component -Z.
+    Track A's canonical joints already encode the corresponding
+    component-frame physical directions.
     """
 
     def __init__(
@@ -111,20 +101,29 @@ class TrackAAFMStageAdapter:
         *,
         stage_joint_identifiers: AFMStageJointIdentifiers,
         write_joint_positions_by_identifier: JointPositionWriter,
-        update_forward_kinematics: ForwardKinematicsUpdater | None = None,
-        read_body_translation_meters: BodyTranslationReader | None = None,
+        read_body_world_position_meters: (
+            BodyWorldPositionReader | None
+        ) = None,
         sample_support_body_identifier: str = (
             EDU_AFM_SAMPLE_SUPPORT_BODY_IDENTIFIER
         ),
         travel_limits: AFMStageTravelLimits | None = None,
     ) -> None:
-        self._stage_joint_identifiers = stage_joint_identifiers
+        self._stage_joint_identifiers = (
+            stage_joint_identifiers
+        )
+
         self._write_joint_positions_by_identifier = (
             write_joint_positions_by_identifier
         )
-        self._update_forward_kinematics = update_forward_kinematics
-        self._read_body_translation_meters = read_body_translation_meters
-        self._sample_support_body_identifier = sample_support_body_identifier
+
+        self._read_body_world_position_meters = (
+            read_body_world_position_meters
+        )
+
+        self._sample_support_body_identifier = (
+            sample_support_body_identifier
+        )
 
         self._travel_limits = (
             travel_limits
@@ -150,40 +149,45 @@ class TrackAAFMStageAdapter:
         )
 
         requested_joint_position_by_identifier = {
-            self._stage_joint_identifiers.x_joint_identifier:
-                requested_position.x_position_meters,
-            self._stage_joint_identifiers.y_joint_identifier:
-                requested_position.y_position_meters,
-            self._stage_joint_identifiers.z_joint_identifier:
-                requested_position.z_position_meters,
+            (
+                self
+                ._stage_joint_identifiers
+                .x_joint_identifier
+            ): requested_position.x_position_meters,
+
+            (
+                self
+                ._stage_joint_identifiers
+                .y_joint_identifier
+            ): requested_position.y_position_meters,
+
+            (
+                self
+                ._stage_joint_identifiers
+                .z_joint_identifier
+            ): requested_position.z_position_meters,
         }
 
         self._write_joint_positions_by_identifier(
             requested_joint_position_by_identifier
         )
 
-        if (
-            self._update_forward_kinematics
-            is not None
-        ):
-            self._update_forward_kinematics()
-
-        hwm003_component_translation_meters = None
+        hwm003_world_position_meters = None
 
         if (
-            self._read_body_translation_meters
+            self._read_body_world_position_meters
             is not None
         ):
-            hwm003_component_translation_meters = (
-                self._read_body_translation_meters(
+            hwm003_world_position_meters = (
+                self._read_body_world_position_meters(
                     self._sample_support_body_identifier
                 )
             )
 
         return AFMStagePose(
             logical_afm_position=requested_position,
-            hwm003_component_translation_meters=(
-                hwm003_component_translation_meters
+            hwm003_world_position_meters=(
+                hwm003_world_position_meters
             ),
         )
 
@@ -197,10 +201,14 @@ class TrackAAFMStageAdapter:
                 requested_position.x_position_meters
             ),
             minimum_position_meters=(
-                self._travel_limits.minimum_x_position_meters
+                self
+                ._travel_limits
+                .minimum_x_position_meters
             ),
             maximum_position_meters=(
-                self._travel_limits.maximum_x_position_meters
+                self
+                ._travel_limits
+                .maximum_x_position_meters
             ),
         )
 
@@ -210,10 +218,14 @@ class TrackAAFMStageAdapter:
                 requested_position.y_position_meters
             ),
             minimum_position_meters=(
-                self._travel_limits.minimum_y_position_meters
+                self
+                ._travel_limits
+                .minimum_y_position_meters
             ),
             maximum_position_meters=(
-                self._travel_limits.maximum_y_position_meters
+                self
+                ._travel_limits
+                .maximum_y_position_meters
             ),
         )
 
@@ -223,10 +235,14 @@ class TrackAAFMStageAdapter:
                 requested_position.z_position_meters
             ),
             minimum_position_meters=(
-                self._travel_limits.minimum_z_position_meters
+                self
+                ._travel_limits
+                .minimum_z_position_meters
             ),
             maximum_position_meters=(
-                self._travel_limits.maximum_z_position_meters
+                self
+                ._travel_limits
+                .maximum_z_position_meters
             ),
         )
 
@@ -238,12 +254,12 @@ class TrackAAFMStageAdapter:
         z_position_meters: float,
     ) -> tuple[float, float, float]:
         """
-        Convert logical AFM coordinates into component-frame displacement.
+        Convert AFM logical displacement to component-frame displacement.
 
-        Use this only when a consumer needs component-frame Cartesian motion.
+        AFM (x, y, z) -> component (x, z, -y).
 
-        Track A logical joints should instead be commanded directly with the
-        logical AFM X/Y/Z values.
+        Do not use this conversion when directly commanding Track A's
+        logical XYZ joints. Their axis directions are already encoded.
         """
 
         return (
