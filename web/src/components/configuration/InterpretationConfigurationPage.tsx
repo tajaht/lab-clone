@@ -227,13 +227,15 @@ export function InterpretationConfigurationPage() {
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
 
           <p>
-            Mechanical predictions and AFM
-            experiment parameters on this page
-            are frontend presentation fixtures.
-            They are not yet Jetson inference
-            results or an executed AFM
-            configuration.
-          </p>
+            Mechanical interpretation values on
+            this page remain frontend presentation
+            fixtures and are not yet Jetson
+            inference results. AFM experiment
+            parameters in the configuration panel
+            are now used by the integrated backend
+            experiment when Run Experiment is
+            selected.
+            </p>
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-[var(--panel-border)] bg-white shadow-sm">
@@ -587,8 +589,8 @@ function ExperimentConfigurationPanel({
         </div>
 
         <p className="mt-2 text-xs leading-5 text-[var(--text-tertiary)]">
-          AFM configuration presentation
-          fixture.
+        Parameters used by the integrated
+        Track A + Track C AFM experiment.
         </p>
       </div>
 
@@ -749,7 +751,11 @@ function ExperimentConfigurationPanel({
         />
         </ConfigurationSection>
 
-        <RunIntegratedAFMExperimentButton />
+        <RunIntegratedAFMExperimentButton
+            experimentConfiguration={
+                experimentConfigurationPresentationFixture
+            }
+/>
 
         <Link
         href="/run"
