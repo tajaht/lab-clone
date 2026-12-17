@@ -32,6 +32,9 @@ def build_scientific_component(
         list[CapabilityReference] | None
     ) = None,
     metadata: dict | None = None,
+    collision_mesh_reference_by_part_identifier: (
+    dict[str, str] | None
+) = None,
 ) -> ScientificComponent:
     """Create the canonical hardware representation.
 
@@ -53,11 +56,32 @@ def build_scientific_component(
         else []
     )
 
+    collision_mesh_reference_by_part_identifier = (
+    collision_mesh_reference_by_part_identifier
+    if collision_mesh_reference_by_part_identifier is not None
+    else {}
+    )
+
     body_ids = {
         cad_part.id
         for cad_part
         in cad_manifest.parts
     }
+
+
+    unknown_collision_mesh_part_identifiers = (
+        set(
+            collision_mesh_reference_by_part_identifier
+        )
+        - body_ids
+    )
+
+    if unknown_collision_mesh_part_identifiers:
+        raise ComponentBuildError(
+            "Collision geometry references unknown "
+            "CAD part identifiers: "
+            f"{sorted(unknown_collision_mesh_part_identifiers)}"
+    )
 
     for reviewed_joint in reviewed_joints:
 
@@ -101,7 +125,11 @@ def build_scientific_component(
                 cad_part.visual_mesh
             ),
 
-            collision_mesh=None,
+            collision_mesh=(
+                collision_mesh_reference_by_part_identifier.get(
+                    cad_part.id
+                )
+            ),
 
             local_transform=(
                 cad_part

@@ -40,6 +40,21 @@ def main() -> None:
         default=0.1,
     )
 
+    argument_parser.add_argument(
+        "--step-import-mode",
+        choices=(
+            "standard",
+            "geometry_only",
+        ),
+        default="standard",
+        help=(
+            "STEP assembly loading strategy. "
+            "'geometry_only' preserves assembly "
+            "hierarchy, names, transforms, and geometry "
+            "while skipping expensive face-level metadata."
+        ),
+    )
+
     arguments = argument_parser.parse_args()
 
     logging.basicConfig(
@@ -54,6 +69,9 @@ def main() -> None:
         component_id=arguments.component_id,
 
         tolerance_mm=arguments.tolerance_mm,
+        step_assembly_import_mode=(
+            arguments.step_import_mode
+        ),
     )
 
     print(
