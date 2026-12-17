@@ -13,6 +13,7 @@ import { useState } from "react";
 
 import { InterpretationConfigurationViewport } from "@/components/configuration/InterpretationConfigurationViewport";
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
+import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
 
 type PredictedAxis =
   | "x"
@@ -214,9 +215,7 @@ export function InterpretationConfigurationPage() {
               connectionStatus="not-connected"
             />
 
-            <ConnectionStatusBadge
-              connectionLabel="Backend"
-              connectionStatus="not-connected"
+            <BackendConnectionStatusBadge
             />
           </div>
         </div>

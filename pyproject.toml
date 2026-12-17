@@ -21,7 +21,13 @@ sim = [
 ]
 
 dev = [
-    "pytest==9.0.2"
+    "pytest==9.0.2",
+    "httpx==0.29.0"
+]
+
+server = [
+    "fastapi==0.168.1",
+    "uvicorn[standard]==0.58.0",
 ]
 
 [tool.setuptools.packages.find]

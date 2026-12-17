@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
+import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
 
 const topographyGridDimension = 14;
 const topographyCellCount =
@@ -467,11 +467,9 @@ function ResultsHeader() {
         </div>
 
         <div className="flex items-center gap-3">
-          <ConnectionStatusBadge
-            connectionLabel="Backend"
-            connectionStatus="not-connected"
+          <BackendConnectionStatusBadge
             darkSurface
-          />
+            />
 
           <button
             type="button"
@@ -652,6 +650,17 @@ function NanomechanicalPropertiesSection({
           </p>
         </div>
 
+        <div className="flex gap-3">
+          <NanomechanicalSummaryBadge
+            metricName="Mean modulus"
+            metricValue={`${meanElasticModulusGigapascals.toFixed(2)} GPa`}
+          />
+
+          <NanomechanicalSummaryBadge
+            metricName="Mean adhesion"
+            metricValue={`${meanAdhesionForceNanonewtons.toFixed(2)} nN`}
+          />
+        </div>
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-5">

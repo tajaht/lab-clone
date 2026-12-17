@@ -1,0 +1,511 @@
+"use client";
+
+import Link from "next/link";
+import {
+  Box,
+  ChevronDown,
+  ChevronRight,
+  CircuitBoard,
+  FlaskConical,
+} from "lucide-react";
+import { useState } from "react";
+
+import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
+import { EngineeringWorkspaceViewport } from "@/components/workspace/EngineeringWorkspaceViewport";
+import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
+
+interface PreviewWorkspaceComponent {
+  componentIdentifier: string;
+  componentName: string;
+  componentCategory: "hardware" | "sample";
+  previewJointType?: string;
+  previewJointAxis?: string;
+  previewConfidencePercent?: number;
+}
+
+const previewWorkspaceComponents: PreviewWorkspaceComponent[] = [
+  {
+    componentIdentifier: "base",
+    componentName: "Base",
+    componentCategory: "hardware",
+    previewJointType: "Fixed",
+  },
+  {
+    componentIdentifier: "stage-x",
+    componentName: "Stage X",
+    componentCategory: "hardware",
+    previewJointType: "Prismatic",
+    previewJointAxis: "[1, 0, 0]",
+    previewConfidencePercent: 92,
+  },
+  {
+    componentIdentifier: "stage-y",
+    componentName: "Stage Y",
+    componentCategory: "hardware",
+    previewJointType: "Prismatic",
+    previewJointAxis: "[0, 1, 0]",
+    previewConfidencePercent: 91,
+  },
+  {
+    componentIdentifier: "stage-z",
+    componentName: "Stage Z",
+    componentCategory: "hardware",
+    previewJointType: "Prismatic",
+    previewJointAxis: "[0, 0, 1]",
+    previewConfidencePercent: 94,
+  },
+  {
+    componentIdentifier: "cantilever",
+    componentName: "Cantilever",
+    componentCategory: "hardware",
+    previewJointType: "Fixed",
+  },
+  {
+    componentIdentifier: "sample-01",
+    componentName: "Sample 01",
+    componentCategory: "sample",
+  },
+];
+
+const workflowStageNames = [
+  "Import",
+  "Interpret",
+  "Compile",
+  "Scene",
+  "Configure",
+  "Run",
+  "Results",
+];
+
+export function EngineeringWorkspacePage() {
+  const [
+    selectedComponentIdentifier,
+    setSelectedComponentIdentifier,
+  ] = useState("stage-x");
+
+  const selectedWorkspaceComponent =
+    previewWorkspaceComponents.find(
+      (previewWorkspaceComponent) =>
+        previewWorkspaceComponent.componentIdentifier ===
+        selectedComponentIdentifier,
+    ) ?? previewWorkspaceComponents[0];
+
+  const hardwareComponents =
+    previewWorkspaceComponents.filter(
+      (previewWorkspaceComponent) =>
+        previewWorkspaceComponent.componentCategory ===
+        "hardware",
+    );
+
+  const sampleComponents =
+    previewWorkspaceComponents.filter(
+      (previewWorkspaceComponent) =>
+        previewWorkspaceComponent.componentCategory ===
+        "sample",
+    );
+
+  return (
+    <main className="min-h-screen bg-[#edf3f1] text-[var(--text-primary)]">
+      <header className="border-b border-[var(--panel-border)] bg-white">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-6 py-4">
+          <div className="flex items-center gap-8">
+            <Link
+              href="/"
+              className="flex items-center gap-3"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                <CircuitBoard className="h-5 w-5" />
+              </div>
+
+              <span className="text-sm font-semibold tracking-[0.15em]">
+                LABCLONE
+              </span>
+            </Link>
+
+            <div className="hidden h-7 w-px bg-[var(--panel-border)] sm:block" />
+
+            <div className="hidden sm:block">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--text-tertiary)]">
+                Project
+              </p>
+
+              <p className="mt-0.5 text-sm font-medium">
+                EDU-AFM1
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+                href="/configure"
+                className="hidden rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 sm:inline-flex"
+            >
+                Interpret & Configure →
+            </Link>
+
+            <div className="flex items-center gap-3">
+            <Link
+                href="/configure"
+                className="hidden rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 sm:inline-flex"
+            >
+                Interpret & Configure →
+            </Link>
+
+            <div className="hidden items-center gap-2 md:flex">
+                <ConnectionStatusBadge
+                connectionLabel="Jetson"
+                connectionStatus="not-connected"
+                />
+
+                <BackendConnectionStatusBadge
+                    darkSurface
+                    />
+            </div>
+            </div>
+    </div>
+        </div>
+      </header>
+
+      <section className="mx-auto max-w-[1600px] px-6 py-6">
+        <div className="mb-4 rounded-xl border border-[#cdd8d4] bg-[#f8fbfa] px-4 py-3 text-xs leading-5 text-[var(--text-secondary)]">
+          Engineering Workspace is currently using explicit frontend
+          presentation fixtures. Mechanical interpretation values are
+          not yet Jetson predictions.
+        </div>
+
+        <div className="overflow-x-auto rounded-2xl border border-[var(--panel-border)] bg-white shadow-sm">
+          <div
+            className="grid min-h-[650px] min-w-[1100px]"
+            style={{
+                gridTemplateColumns:
+                "250px minmax(0, 1fr) 300px",
+            }}
+            >
+            <ComponentHierarchyPanel
+              hardwareComponents={
+                hardwareComponents
+              }
+              sampleComponents={
+                sampleComponents
+              }
+              selectedComponentIdentifier={
+                selectedComponentIdentifier
+              }
+              onSelectedComponentIdentifierChange={
+                setSelectedComponentIdentifier
+              }
+            />
+
+            <section className="flex min-w-0 flex-col border-x border-[var(--panel-border)]">
+              <div className="flex items-center justify-between border-b border-[var(--panel-border)] px-5 py-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+                    3D Viewport
+                  </p>
+
+                  <p className="mt-1 text-xs text-[var(--text-tertiary)]">
+                    Scientific hardware preview
+                  </p>
+                </div>
+
+                <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--accent-strong)]">
+                  EDU-AFM1
+                </span>
+              </div>
+
+              <div className="min-h-0 flex-1">
+                <EngineeringWorkspaceViewport
+                  selectedComponentIdentifier={
+                    selectedComponentIdentifier
+                  }
+                />
+              </div>
+            </section>
+
+            <PropertiesPanel
+              selectedWorkspaceComponent={
+                selectedWorkspaceComponent
+              }
+            />
+          </div>
+
+          <WorkflowStatusBar />
+        </div>
+      </section>
+    </main>
+  );
+}
+
+interface ComponentHierarchyPanelProps {
+  hardwareComponents: PreviewWorkspaceComponent[];
+  sampleComponents: PreviewWorkspaceComponent[];
+  selectedComponentIdentifier: string;
+  onSelectedComponentIdentifierChange: (
+    selectedComponentIdentifier: string,
+  ) => void;
+}
+
+function ComponentHierarchyPanel({
+  hardwareComponents,
+  sampleComponents,
+  selectedComponentIdentifier,
+  onSelectedComponentIdentifierChange,
+}: ComponentHierarchyPanelProps) {
+  return (
+    <aside className="bg-[#f8faf9]">
+      <div className="border-b border-[var(--panel-border)] px-5 py-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+          Components
+        </p>
+      </div>
+
+      <div className="p-3">
+        <div className="mb-2 flex items-center gap-2 px-2 py-2 text-sm font-semibold">
+          <ChevronDown className="h-4 w-4 text-[var(--text-secondary)]" />
+          <Box className="h-4 w-4 text-[var(--accent-strong)]" />
+          AFM
+        </div>
+
+        <div className="space-y-1">
+          {hardwareComponents.map(
+            (workspaceComponent) => (
+              <ComponentHierarchyButton
+                key={
+                  workspaceComponent.componentIdentifier
+                }
+                workspaceComponent={
+                  workspaceComponent
+                }
+                selectedComponentIdentifier={
+                  selectedComponentIdentifier
+                }
+                onSelectedComponentIdentifierChange={
+                  onSelectedComponentIdentifierChange
+                }
+              />
+            ),
+          )}
+        </div>
+
+        <div className="mb-2 mt-7 flex items-center gap-2 px-2 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+          <FlaskConical className="h-4 w-4" />
+          Sample
+        </div>
+
+        <div className="space-y-1">
+          {sampleComponents.map(
+            (workspaceComponent) => (
+              <ComponentHierarchyButton
+                key={
+                  workspaceComponent.componentIdentifier
+                }
+                workspaceComponent={
+                  workspaceComponent
+                }
+                selectedComponentIdentifier={
+                  selectedComponentIdentifier
+                }
+                onSelectedComponentIdentifierChange={
+                  onSelectedComponentIdentifierChange
+                }
+              />
+            ),
+          )}
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+interface ComponentHierarchyButtonProps {
+  workspaceComponent: PreviewWorkspaceComponent;
+  selectedComponentIdentifier: string;
+  onSelectedComponentIdentifierChange: (
+    selectedComponentIdentifier: string,
+  ) => void;
+}
+
+function ComponentHierarchyButton({
+  workspaceComponent,
+  selectedComponentIdentifier,
+  onSelectedComponentIdentifierChange,
+}: ComponentHierarchyButtonProps) {
+  const isComponentSelected =
+    workspaceComponent.componentIdentifier ===
+    selectedComponentIdentifier;
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        onSelectedComponentIdentifierChange(
+          workspaceComponent.componentIdentifier,
+        );
+      }}
+      className={[
+        "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition",
+        isComponentSelected
+          ? "bg-[var(--accent-soft)] font-medium text-[var(--accent-strong)]"
+          : "text-[var(--text-secondary)] hover:bg-white hover:text-[var(--text-primary)]",
+      ].join(" ")}
+    >
+      <ChevronRight className="h-3.5 w-3.5 opacity-35" />
+
+      {workspaceComponent.componentName}
+    </button>
+  );
+}
+
+interface PropertiesPanelProps {
+  selectedWorkspaceComponent: PreviewWorkspaceComponent;
+}
+
+function PropertiesPanel({
+  selectedWorkspaceComponent,
+}: PropertiesPanelProps) {
+  return (
+    <aside className="bg-white">
+      <div className="border-b border-[var(--panel-border)] px-5 py-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+          Properties
+        </p>
+      </div>
+
+      <div className="space-y-7 p-5">
+        <PropertyValue
+          propertyName="Component"
+          propertyValue={
+            selectedWorkspaceComponent.componentName
+          }
+        />
+
+        <PropertyValue
+          propertyName="Identifier"
+          propertyValue={
+            selectedWorkspaceComponent.componentIdentifier
+          }
+        />
+
+        {selectedWorkspaceComponent.previewJointType ? (
+          <PropertyValue
+            propertyName="Joint"
+            propertyValue={
+              selectedWorkspaceComponent.previewJointType
+            }
+          />
+        ) : null}
+
+        {selectedWorkspaceComponent.previewJointAxis ? (
+          <PropertyValue
+            propertyName="Axis"
+            propertyValue={
+              selectedWorkspaceComponent.previewJointAxis
+            }
+          />
+        ) : null}
+
+        {selectedWorkspaceComponent.previewConfidencePercent !==
+        undefined ? (
+          <div>
+            <PropertyValue
+              propertyName="Confidence"
+              propertyValue={`${selectedWorkspaceComponent.previewConfidencePercent}%`}
+            />
+
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#e2e9e6]">
+              <div
+                className="h-full rounded-full bg-[var(--accent)]"
+                style={{
+                  width: `${selectedWorkspaceComponent.previewConfidencePercent}%`,
+                }}
+              />
+            </div>
+
+            <p className="mt-2 text-[10px] leading-4 text-[var(--text-tertiary)]">
+              Frontend fixture only. This is not a Jetson inference result.
+            </p>
+          </div>
+        ) : null}
+      </div>
+    </aside>
+  );
+}
+
+interface PropertyValueProps {
+  propertyName: string;
+  propertyValue: string;
+}
+
+function PropertyValue({
+  propertyName,
+  propertyValue,
+}: PropertyValueProps) {
+  return (
+    <div>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-tertiary)]">
+        {propertyName}
+      </p>
+
+      <p className="mt-1.5 text-sm font-medium">
+        {propertyValue}
+      </p>
+    </div>
+  );
+}
+
+function WorkflowStatusBar() {
+  return (
+    <div className="border-t border-[var(--panel-border)] bg-[#f8faf9] px-5 py-4">
+      <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+        {workflowStageNames.map(
+          (workflowStageName, workflowStageIndex) => {
+            const isCompletedPreviewStage =
+              workflowStageIndex <= 3;
+
+            const isConfigurationStage =
+              workflowStageName === "Configure";
+
+            if (isConfigurationStage) {
+              return (
+                <Link
+                    key={workflowStageName}
+                    href="/configure"
+                    className="flex items-center gap-2 rounded-full border border-[var(--accent)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--accent-strong)] shadow-sm transition hover:bg-[var(--accent-soft)]"
+                    >
+                    <span>{workflowStageName}</span>
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+                </Link>
+              );
+            }
+
+            return (
+              <div
+                key={workflowStageName}
+                className="flex items-center gap-2 text-xs"
+              >
+                <span
+                  className={
+                    isCompletedPreviewStage
+                      ? "font-medium text-[var(--accent-strong)]"
+                      : "text-[var(--text-secondary)]"
+                  }
+                >
+                  {workflowStageName}
+                </span>
+
+                {isCompletedPreviewStage ? (
+                  <span className="text-[var(--accent)]">
+                    ✓
+                  </span>
+                ) : null}
+              </div>
+            );
+          },
+        )}
+      </div>
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import {
 
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
 import { HardwareImportWorkflow } from "@/components/import/HardwareImportWorkflow";
+import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
 
 export function HardwareImportPage() {
   return (
@@ -40,9 +41,7 @@ export function HardwareImportPage() {
           </div>
 
           <div className="hidden items-center gap-2 md:flex">
-            <ConnectionStatusBadge
-              connectionLabel="Backend"
-              connectionStatus="not-connected"
+            <BackendConnectionStatusBadge
             />
 
             <ConnectionStatusBadge

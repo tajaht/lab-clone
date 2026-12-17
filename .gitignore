@@ -16,7 +16,7 @@ node_modules/
 .next/
 
 # Runtime artifacts
-workspace/
+/workspace/
 
 # ML checkpoints
 checkpoints/

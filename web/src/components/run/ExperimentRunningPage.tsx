@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 import { ExperimentRunningViewport } from "@/components/run/ExperimentRunningViewport";
-import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
+import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
 
 const experimentRunProgressPercent = 47;
 
@@ -83,11 +83,9 @@ export function ExperimentRunningPage() {
 
           <div className="flex items-center gap-3">
             <div className="hidden items-center gap-2 lg:flex">
-              <ConnectionStatusBadge
-                connectionLabel="Backend"
-                connectionStatus="not-connected"
+              <BackendConnectionStatusBadge
                 darkSurface
-              />
+                />
             </div>
 
             <div className="flex items-center gap-2 rounded-full border border-[#32c7a5]/30 bg-[#32c7a5]/10 px-3 py-1.5 text-xs text-[#5de0c0]">

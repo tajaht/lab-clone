@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
+import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
 
 interface PlatformPipelineStage {
   stageNumber: string;
@@ -103,9 +104,7 @@ export function LabCloneLandingPage() {
               darkSurface
             />
 
-            <ConnectionStatusBadge
-              connectionLabel="Backend"
-              connectionStatus="not-connected"
+            <BackendConnectionStatusBadge
               darkSurface
             />
           </div>
