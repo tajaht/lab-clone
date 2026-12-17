@@ -1,6 +1,7 @@
 """STEP import without articulation inference."""
 
 import hashlib
+import time
 import logging
 
 from pathlib import Path
@@ -178,10 +179,40 @@ def import_cad(
                     f"part_{len(imported_parts):04d}"
                 )
 
+                print(
+                    "[CAD] tessellating "
+                    f"{part_id} "
+                    f"from assembly node "
+                    f"{assembly_node.name!r} "
+                    f"at tolerance "
+                    f"{tolerance_mm} mm",
+                    flush=True,
+                )
+
+                tessellation_start_time_seconds = (
+                    time.perf_counter()
+                )
+
                 cad_vertices, mesh_faces = (
                     part_shape.tessellate(
                         tolerance_mm
                     )
+                )
+
+                tessellation_elapsed_time_seconds = (
+                    time.perf_counter()
+                    - tessellation_start_time_seconds
+                )
+
+                print(
+                    "[CAD] tessellated "
+                    f"{part_id} "
+                    f"from {assembly_node.name!r}: "
+                    f"{len(cad_vertices)} vertices, "
+                    f"{len(mesh_faces)} triangles "
+                    f"in "
+                    f"{tessellation_elapsed_time_seconds:.2f} s",
+                    flush=True,
                 )
 
                 mesh_vertices_m = (
@@ -209,6 +240,12 @@ def import_cad(
                     / relative_mesh_path,
                     mesh_vertices_m,
                     mesh_faces,
+                )
+
+                print(
+                    "[CAD] wrote visual mesh "
+                    f"{relative_mesh_path}",
+                    flush=True,
                 )
 
                 imported_parts.append(
