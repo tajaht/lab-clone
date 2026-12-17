@@ -13,9 +13,13 @@ from labclone.capabilities.afm.sample import (
     create_step_edge_afm_sample_state,
     create_uniform_afm_sample_state,
 )
+from labclone.capabilities.afm.scanner import (
+    FirstOrderZScanner,
+)
 
 __all__ = [
     "AFMSampleState",
+    "FirstOrderZScanner",
     "PIDController",
     "calculate_effective_elastic_modulus_pascals",
     "calculate_hertz_contact_force_newtons",
