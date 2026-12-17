@@ -1,6 +1,9 @@
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import (
+    FastAPI,
+    HTTPException,
+)
 from fastapi.middleware.cors import (
     CORSMiddleware,
 )
@@ -10,6 +13,19 @@ from labclone.integration.edu_afm_artifacts import (
 )
 from labclone.server.contracts import (
     BackendHealthResponse,
+)
+from labclone.server.experiment_contracts import (
+    CreateAFMExperimentRequest,
+    ExperimentCreatedResponse,
+    ExperimentRunResponse,
+    RunDatasetResponse,
+    RunSummaryResponse,
+)
+from labclone.server.experiment_service import (
+    AFMExperimentExecutionService,
+)
+from labclone.server.run_persistence import (
+    RunPersistenceError,
 )
 from labclone.server.settings import (
     LabCloneServerSettings,
@@ -34,13 +50,27 @@ def create_labclone_api_application(
                 .resolve()
             )
         )
-        if workspace_root is not None
-        else LabCloneServerSettings.from_environment()
+        if workspace_root
+        is not None
+        else (
+            LabCloneServerSettings
+            .from_environment()
+        )
     )
 
     edu_afm_artifact_paths = (
-        EduAfmArtifactPaths.from_workspace_root(
+        EduAfmArtifactPaths
+        .from_workspace_root(
             server_settings.workspace_root
+        )
+    )
+
+    experiment_execution_service = (
+        AFMExperimentExecutionService(
+            workspace_root=(
+                server_settings
+                .workspace_root
+            )
         )
     )
 
@@ -65,7 +95,9 @@ def create_labclone_api_application(
 
     @api_application.get(
         "/health",
-        response_model=BackendHealthResponse,
+        response_model=(
+            BackendHealthResponse
+        ),
         tags=["system"],
     )
     def read_backend_health(
@@ -76,6 +108,101 @@ def create_labclone_api_application(
                 .required_artifacts_exist()
             )
         )
+
+    @api_application.post(
+        "/experiments",
+        response_model=(
+            ExperimentCreatedResponse
+        ),
+        tags=["experiments"],
+    )
+    def create_experiment(
+        request: (
+            CreateAFMExperimentRequest
+        ),
+    ) -> ExperimentCreatedResponse:
+        return (
+            experiment_execution_service
+            .create_experiment(
+                request=request
+            )
+        )
+
+    @api_application.post(
+        "/experiments/{experiment_id}/run",
+        response_model=(
+            ExperimentRunResponse
+        ),
+        tags=["experiments"],
+    )
+    def run_experiment(
+        experiment_id: str,
+    ) -> ExperimentRunResponse:
+        try:
+            return (
+                experiment_execution_service
+                .run_experiment(
+                    experiment_id=(
+                        experiment_id
+                    )
+                )
+            )
+
+        except RunPersistenceError as error:
+            raise HTTPException(
+                status_code=404,
+                detail=str(error),
+            ) from error
+
+    @api_application.get(
+        "/runs/{run_id}",
+        response_model=(
+            RunSummaryResponse
+        ),
+        tags=["runs"],
+    )
+    def read_run(
+        run_id: str,
+    ) -> RunSummaryResponse:
+        try:
+            return (
+                experiment_execution_service
+                .persistence_store
+                .load_run_summary(
+                    run_id=run_id
+                )
+            )
+
+        except RunPersistenceError as error:
+            raise HTTPException(
+                status_code=404,
+                detail=str(error),
+            ) from error
+
+    @api_application.get(
+        "/runs/{run_id}/dataset",
+        response_model=(
+            RunDatasetResponse
+        ),
+        tags=["runs"],
+    )
+    def read_run_dataset(
+        run_id: str,
+    ) -> RunDatasetResponse:
+        try:
+            return (
+                experiment_execution_service
+                .persistence_store
+                .load_run_dataset(
+                    run_id=run_id
+                )
+            )
+
+        except RunPersistenceError as error:
+            raise HTTPException(
+                status_code=404,
+                detail=str(error),
+            ) from error
 
     return api_application
 

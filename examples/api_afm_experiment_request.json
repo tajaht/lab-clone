@@ -1,0 +1,33 @@
+{
+  "component_id": "cmp_edu_afm_001",
+  "capability": "afm",
+  "sample": {
+    "scan_width_meters": 0.000008,
+    "scan_height_meters": 0.000004,
+    "scan_width_pixels": 5,
+    "scan_height_pixels": 3,
+    "sample_elastic_modulus_pascals": 2000000000.0,
+    "step_height_meters": 1e-10,
+    "step_x_position_meters": 0.0,
+    "sample_adhesion_energy_joules_per_square_meter": 0.05,
+    "sample_poisson_ratio": 0.35
+  },
+  "configuration": {
+    "tip_reference_z_position_meters": 0.0,
+    "tip_elastic_modulus_pascals": 130000000000.0,
+    "tip_poisson_ratio": 0.28,
+    "tip_radius_meters": 1e-8,
+    "cantilever_spring_constant_newtons_per_meter": 0.5,
+    "force_setpoint_newtons": 1e-9,
+    "proportional_gain": 0.1,
+    "integral_gain": 5.0,
+    "derivative_gain": 0.0,
+    "feedback_timestep_seconds": 0.001,
+    "feedback_substeps_per_pixel": 10,
+    "initial_settling_substeps": 20,
+    "scanner_response_time_constant_seconds": 0.005,
+    "minimum_scanner_z_position_meters": 0.0,
+    "maximum_scanner_z_position_meters": 2e-9,
+    "initial_scanner_z_position_meters": 0.0
+  }
+}
