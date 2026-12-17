@@ -55,5 +55,12 @@ from .kinematic_specification import (
     ReviewedKinematicAxisSpecification,
     ReviewedKinematicSpecification,
     build_reviewed_kinematic_specification,
+    load_reviewed_kinematic_specification,
     save_reviewed_kinematic_specification,
+)
+
+from .kinematic_materialization import (
+    KinematicMaterializationError,
+    KinematicMaterializationResult,
+    materialize_reviewed_serial_prismatic_abstraction,
 )

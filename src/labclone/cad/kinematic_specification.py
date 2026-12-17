@@ -385,3 +385,147 @@ def save_reviewed_kinematic_specification(
     )
 
     return output_file_path
+
+def load_reviewed_kinematic_specification(
+    input_file_path: str | Path,
+) -> ReviewedKinematicSpecification:
+    """Load a reviewed pre-joint kinematic specification from JSON."""
+
+    input_file_path = Path(
+        input_file_path
+    )
+
+    serialized_specification = json.loads(
+        input_file_path.read_text(
+            encoding="utf-8"
+        )
+    )
+
+    axis_specifications = tuple(
+        ReviewedKinematicAxisSpecification(
+            axis_identifier=(
+                serialized_axis_specification[
+                    "axis_identifier"
+                ]
+            ),
+
+            axis_vector_component_frame=tuple(
+                serialized_axis_specification[
+                    "axis_vector_component_frame"
+                ]
+            ),
+
+            lower_position_limit_meters=(
+                serialized_axis_specification[
+                    "lower_position_limit_meters"
+                ]
+            ),
+
+            upper_position_limit_meters=(
+                serialized_axis_specification[
+                    "upper_position_limit_meters"
+                ]
+            ),
+
+            total_travel_meters=(
+                serialized_axis_specification[
+                    "total_travel_meters"
+                ]
+            ),
+
+            zero_position_convention=(
+                serialized_axis_specification[
+                    "zero_position_convention"
+                ]
+            ),
+
+            positive_direction_description=(
+                serialized_axis_specification[
+                    "positive_direction_description"
+                ]
+            ),
+
+            direction_evidence=tuple(
+                serialized_axis_specification[
+                    "direction_evidence"
+                ]
+            ),
+
+            travel_evidence=tuple(
+                serialized_axis_specification[
+                    "travel_evidence"
+                ]
+            ),
+        )
+
+        for serialized_axis_specification
+        in serialized_specification[
+            "axis_specifications"
+        ]
+    )
+
+    return ReviewedKinematicSpecification(
+        component_identifier=(
+            serialized_specification[
+                "component_identifier"
+            ]
+        ),
+
+        mechanism_identifier=(
+            serialized_specification[
+                "mechanism_identifier"
+            ]
+        ),
+
+        source_mechanism_part_identifier=(
+            serialized_specification[
+                "source_mechanism_part_identifier"
+            ]
+        ),
+
+        terminal_moving_part_identifier=(
+            serialized_specification[
+                "terminal_moving_part_identifier"
+            ]
+        ),
+
+        coordinate_frame=(
+            serialized_specification[
+                "coordinate_frame"
+            ]
+        ),
+
+        specification_status=(
+            serialized_specification[
+                "specification_status"
+            ]
+        ),
+
+        abstraction_required=(
+            serialized_specification[
+                "abstraction_required"
+            ]
+        ),
+
+        abstraction_reason=(
+            serialized_specification[
+                "abstraction_reason"
+            ]
+        ),
+
+        axis_specifications=(
+            axis_specifications
+        ),
+
+        evidence_references=tuple(
+            serialized_specification[
+                "evidence_references"
+            ]
+        ),
+
+        review_notes=tuple(
+            serialized_specification[
+                "review_notes"
+            ]
+        ),
+    )
