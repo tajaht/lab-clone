@@ -35,3 +35,11 @@ from .step_assembly_reader import (
     STEPAssemblyReadError,
     import_step_assembly_geometry_only,
 )
+
+from .mechanical_review import (
+    MechanicalReviewReport,
+    MechanicalReviewSeed,
+    PartMechanicalReviewRecord,
+    build_mechanical_review_report,
+    save_mechanical_review_report,
+)
