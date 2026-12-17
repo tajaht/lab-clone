@@ -1,5 +1,10 @@
 import type {
   BackendHealthResponse,
+  CreateAFMExperimentRequest,
+  ExperimentCreatedResponse,
+  ExperimentRunResponse,
+  RunDatasetResponse,
+  RunSummaryResponse,
 } from "@/lib/api/contracts";
 
 const labCloneApiBaseUrl =
@@ -9,65 +14,98 @@ const labCloneApiBaseUrl =
 
 export async function fetchBackendHealth():
   Promise<BackendHealthResponse> {
-  const backendHealthHttpResponse =
-    await fetch(
-      `${labCloneApiBaseUrl}/health`,
-      {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-        },
-        cache: "no-store",
-      },
-    );
-
-  if (!backendHealthHttpResponse.ok) {
-    throw new Error(
-      "LabClone backend health request failed "
-      + `with HTTP ${backendHealthHttpResponse.status}.`,
-    );
-  }
-
-  const backendHealthResponseBody: unknown =
-    await backendHealthHttpResponse.json();
-
-  if (
-    !isBackendHealthResponse(
-      backendHealthResponseBody,
-    )
-  ) {
-    throw new Error(
-      "LabClone backend returned an invalid "
-      + "health response.",
-    );
-  }
-
-  return backendHealthResponseBody;
+  return fetchJson<BackendHealthResponse>(
+    "/health",
+    {
+      method: "GET",
+    },
+  );
 }
 
-function isBackendHealthResponse(
-  candidateResponse: unknown,
-): candidateResponse is BackendHealthResponse {
-  if (
-    typeof candidateResponse !== "object"
-    || candidateResponse === null
-  ) {
-    return false;
+export async function createAFMExperiment(
+  experimentRequest: CreateAFMExperimentRequest,
+): Promise<ExperimentCreatedResponse> {
+  return fetchJson<ExperimentCreatedResponse>(
+    "/experiments",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(
+        experimentRequest,
+      ),
+    },
+  );
+}
+
+export async function runAFMExperiment(
+  experimentIdentifier: string,
+): Promise<ExperimentRunResponse> {
+  return fetchJson<ExperimentRunResponse>(
+    `/experiments/${encodeURIComponent(
+      experimentIdentifier,
+    )}/run`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+export async function fetchRunSummary(
+  runIdentifier: string,
+): Promise<RunSummaryResponse> {
+  return fetchJson<RunSummaryResponse>(
+    `/runs/${encodeURIComponent(
+      runIdentifier,
+    )}`,
+    {
+      method: "GET",
+    },
+  );
+}
+
+export async function fetchRunDataset(
+  runIdentifier: string,
+): Promise<RunDatasetResponse> {
+  return fetchJson<RunDatasetResponse>(
+    `/runs/${encodeURIComponent(
+      runIdentifier,
+    )}/dataset`,
+    {
+      method: "GET",
+    },
+  );
+}
+
+async function fetchJson<ResponseType>(
+  apiPath: string,
+  requestInit: RequestInit,
+): Promise<ResponseType> {
+  const httpResponse = await fetch(
+    `${labCloneApiBaseUrl}${apiPath}`,
+    {
+      ...requestInit,
+      headers: {
+        Accept: "application/json",
+        ...requestInit.headers,
+      },
+      cache: "no-store",
+    },
+  );
+
+  if (!httpResponse.ok) {
+    const responseText =
+      await httpResponse.text();
+
+    throw new Error(
+      `LabClone API request ${apiPath} failed `
+      + `with HTTP ${httpResponse.status}: `
+      + responseText,
+    );
   }
 
-  const candidateHealthResponse =
-    candidateResponse as Record<
-      string,
-      unknown
-    >;
-
   return (
-    candidateHealthResponse.service
-      === "labclone-api"
-    && candidateHealthResponse.status
-      === "healthy"
-    && typeof candidateHealthResponse
-      .edu_afm_artifacts_available
-      === "boolean"
-  );
+    await httpResponse.json()
+  ) as ResponseType;
 }

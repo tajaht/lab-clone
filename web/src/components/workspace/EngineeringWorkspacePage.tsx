@@ -143,14 +143,6 @@ export function EngineeringWorkspacePage() {
                 Interpret & Configure →
             </Link>
 
-            <div className="flex items-center gap-3">
-            <Link
-                href="/configure"
-                className="hidden rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 sm:inline-flex"
-            >
-                Interpret & Configure →
-            </Link>
-
             <div className="hidden items-center gap-2 md:flex">
                 <ConnectionStatusBadge
                 connectionLabel="Jetson"
@@ -158,11 +150,10 @@ export function EngineeringWorkspacePage() {
                 />
 
                 <BackendConnectionStatusBadge
-                    darkSurface
-                    />
+                darkSurface
+                />
             </div>
             </div>
-    </div>
         </div>
       </header>
 

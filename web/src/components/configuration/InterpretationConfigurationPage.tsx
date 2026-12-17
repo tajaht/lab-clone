@@ -14,6 +14,7 @@ import { useState } from "react";
 import { InterpretationConfigurationViewport } from "@/components/configuration/InterpretationConfigurationViewport";
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
 import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
+import { RunIntegratedAFMExperimentButton } from "@/components/configuration/RunIntegratedAFMExperimentButton";
 
 type PredictedAxis =
   | "x"
@@ -697,56 +698,58 @@ function ExperimentConfigurationPanel({
         </ConfigurationSection>
 
         <ConfigurationSection
-          sectionName="PID"
+        sectionName="PID"
         >
-          <ConfigurationNumberField
+        <ConfigurationNumberField
             fieldLabel="P"
             fieldValue={
-              experimentConfigurationPresentationFixture.proportionalGain
+            experimentConfigurationPresentationFixture.proportionalGain
             }
             fieldStep={0.01}
             onFieldValueChange={(
-              fieldValue,
+            fieldValue,
             ) => {
-              onExperimentConfigurationValueChange(
+            onExperimentConfigurationValueChange(
                 "proportionalGain",
                 fieldValue,
-              );
+            );
             }}
-          />
+        />
 
-          <ConfigurationNumberField
+        <ConfigurationNumberField
             fieldLabel="I"
             fieldValue={
-              experimentConfigurationPresentationFixture.integralGain
+            experimentConfigurationPresentationFixture.integralGain
             }
             fieldStep={0.01}
             onFieldValueChange={(
-              fieldValue,
+            fieldValue,
             ) => {
-              onExperimentConfigurationValueChange(
+            onExperimentConfigurationValueChange(
                 "integralGain",
                 fieldValue,
-              );
+            );
             }}
-          />
+        />
 
-          <ConfigurationNumberField
+        <ConfigurationNumberField
             fieldLabel="D"
             fieldValue={
-              experimentConfigurationPresentationFixture.derivativeGain
+            experimentConfigurationPresentationFixture.derivativeGain
             }
             fieldStep={0.01}
             onFieldValueChange={(
-              fieldValue,
+            fieldValue,
             ) => {
-              onExperimentConfigurationValueChange(
+            onExperimentConfigurationValueChange(
                 "derivativeGain",
                 fieldValue,
-              );
+            );
             }}
-          />
+        />
         </ConfigurationSection>
+
+        <RunIntegratedAFMExperimentButton />
 
         <Link
         href="/run"
