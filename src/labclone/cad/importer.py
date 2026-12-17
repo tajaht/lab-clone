@@ -13,10 +13,19 @@ from .normalize import (
     millimeters_to_meters,
 )
 
+from typing import Literal
+
+from labclone.cad.step_assembly_reader import (
+    import_step_assembly_geometry_only,
+)
+
 
 logger = logging.getLogger(__name__)
 
-
+STEPAssemblyImportMode = Literal[
+    "standard",
+    "geometry_only",
+]
 class CADImportError(RuntimeError):
     pass
 
@@ -27,6 +36,9 @@ def import_cad(
     *,
     component_id: str,
     tolerance_mm: float = 0.1,
+    step_assembly_import_mode: (
+        STEPAssemblyImportMode
+    ) = "standard",
 ) -> CADManifest:
 
     """
@@ -67,9 +79,44 @@ def import_cad(
         # First attempt to preserve the CAD assembly.
         try:
 
-            cad_assembly = cq.Assembly.importStep(
-                str(step_file_path),
-                unit="MM",
+            if step_assembly_import_mode == "standard":
+                print(
+                    "[CAD] using standard CadQuery STEP importer",
+                    flush=True,
+                )
+
+                cad_assembly = cq.Assembly.importStep(
+                    str(step_file_path),
+                    unit="MM",
+                )
+
+            elif (
+                step_assembly_import_mode
+                == "geometry_only"
+            ):
+                print(
+                    "[CAD] using geometry-only "
+                    "large-assembly STEP importer",
+                    flush=True,
+                )
+
+                cad_assembly = (
+                    import_step_assembly_geometry_only(
+                        step_file_path,
+                        assumed_length_unit="MM",
+                    )
+                )
+
+            else:
+                raise CADImportError(
+                    "Unknown STEP assembly import mode: "
+                    f"{step_assembly_import_mode!r}"
+                )
+
+            print(
+                "[CAD] STEP assembly loaded; "
+                "starting LabClone part extraction",
+                flush=True,
             )
 
         except ValueError as assembly_error:
@@ -202,6 +249,11 @@ def import_cad(
                     assembly_path,
                 )
 
+        print(
+            "[CAD] starting visual mesh generation",
+            flush=True,
+        )            
+
         traverse_assembly(
             cad_assembly,
             cq.Location(),
@@ -228,6 +280,11 @@ def import_cad(
             parts=imported_parts,
         )
 
+        print(
+            "[CAD] writing CAD manifest",
+            flush=True,
+        )
+        
         cad_manifest.save(
             output_directory / "cad_manifest.json"
         )
@@ -237,6 +294,11 @@ def import_cad(
             len(imported_parts),
         )
 
+        print(
+            "[CAD] CAD import completed",
+            flush=True,
+        )
+        
         return cad_manifest
 
     except Exception as import_error:

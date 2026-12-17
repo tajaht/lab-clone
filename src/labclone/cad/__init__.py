@@ -30,3 +30,8 @@ from .collision import (
     CollisionGeometryGenerationError,
     generate_axis_aligned_box_collision_meshes,
 )
+
+from .step_assembly_reader import (
+    STEPAssemblyReadError,
+    import_step_assembly_geometry_only,
+)
