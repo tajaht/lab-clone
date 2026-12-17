@@ -17,6 +17,8 @@ node_modules/
 
 # Runtime artifacts
 /workspace/
+lab-clone.code-workspace
+
 
 # ML checkpoints
 checkpoints/
