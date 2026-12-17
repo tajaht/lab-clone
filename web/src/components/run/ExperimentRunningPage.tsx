@@ -467,6 +467,13 @@ function ExperimentProgressBar() {
         <span className="text-xs font-semibold">
           {experimentRunProgressPercent}%
         </span>
+
+        <Link
+          href="/results"
+          className="rounded-full border border-[var(--accent)] bg-white px-4 py-2 text-xs font-semibold text-[var(--accent-strong)] transition hover:bg-[var(--accent-soft)]"
+        >
+          Preview Results →
+        </Link>
       </div>
     </div>
   );
