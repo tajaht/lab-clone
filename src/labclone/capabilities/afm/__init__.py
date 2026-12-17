@@ -3,6 +3,10 @@
 from labclone.capabilities.afm.cantilever import (
     calculate_quasi_static_cantilever_deflection_meters,
 )
+from labclone.capabilities.afm.capability import (
+    AFMCapability,
+    AFMContactModeConfiguration,
+)
 from labclone.capabilities.afm.contact import (
     calculate_effective_elastic_modulus_pascals,
     calculate_hertz_contact_force_newtons,
@@ -37,6 +41,8 @@ from labclone.capabilities.afm.scanner import (
 )
 
 __all__ = [
+    "AFMCapability",
+    "AFMContactModeConfiguration",
     "AFMLineScanResult",
     "AFMRasterMetrics",
     "AFMRasterScanResult",
