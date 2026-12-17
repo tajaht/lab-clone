@@ -12,6 +12,10 @@ from labclone.capabilities.afm.feedback import (
     run_single_point_afm_force_feedback,
 )
 from labclone.capabilities.afm.pid import PIDController
+from labclone.capabilities.afm.raster import (
+    AFMRasterScanResult,
+    run_afm_raster_scan,
+)
 from labclone.capabilities.afm.sample import (
     AFMSampleState,
     create_step_edge_afm_sample_state,
@@ -27,6 +31,7 @@ from labclone.capabilities.afm.scanner import (
 
 __all__ = [
     "AFMLineScanResult",
+    "AFMRasterScanResult",
     "AFMSampleState",
     "FirstOrderZScanner",
     "PIDController",
@@ -37,5 +42,6 @@ __all__ = [
     "create_step_edge_afm_sample_state",
     "create_uniform_afm_sample_state",
     "run_afm_line_scan",
+    "run_afm_raster_scan",
     "run_single_point_afm_force_feedback",
 ]
