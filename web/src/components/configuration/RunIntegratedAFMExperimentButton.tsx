@@ -13,7 +13,6 @@ import {
 
 import {
   createAFMExperiment,
-  runAFMExperiment,
 } from "@/lib/api/labCloneApiClient";
 
 import {
@@ -35,23 +34,23 @@ export function RunIntegratedAFMExperimentButton({
     useRouter();
 
   const [
-    isExperimentRunning,
-    setIsExperimentRunning,
+    isExperimentBeingCreated,
+    setIsExperimentBeingCreated,
   ] = useState(false);
 
   const [
-    experimentExecutionError,
-    setExperimentExecutionError,
+    experimentCreationError,
+    setExperimentCreationError,
   ] = useState<string | null>(
     null,
   );
 
   async function handleRunExperiment() {
-    setIsExperimentRunning(
+    setIsExperimentBeingCreated(
       true,
     );
 
-    setExperimentExecutionError(
+    setExperimentCreationError(
       null,
     );
 
@@ -66,39 +65,34 @@ export function RunIntegratedAFMExperimentButton({
           experimentRequest,
         );
 
-      const experimentRunResponse =
-        await runAFMExperiment(
+      setIsExperimentBeingCreated(
+        false,
+      );
+
+      router.push(
+        `/run/integrated?experiment_id=${encodeURIComponent(
             experimentCreationResponse
             .experiment_id,
-        );
-
-        setIsExperimentRunning(
-        false,
-        );
-
-        router.push(
-        `/results?run_id=${encodeURIComponent(
-            experimentRunResponse.run_id,
         )}`,
         );
     } catch (
-      experimentExecutionFailure
+      experimentCreationFailure
     ) {
       const errorMessage =
-        experimentExecutionFailure
+        experimentCreationFailure
           instanceof Error
-          ? experimentExecutionFailure
+          ? experimentCreationFailure
               .message
           : (
               "Unknown experiment "
-              + "execution failure."
+              + "creation failure."
             );
 
-      setExperimentExecutionError(
+      setExperimentCreationError(
         errorMessage,
       );
 
-      setIsExperimentRunning(
+      setIsExperimentBeingCreated(
         false,
       );
     }
@@ -109,41 +103,39 @@ export function RunIntegratedAFMExperimentButton({
       <button
         type="button"
         disabled={
-          isExperimentRunning
+          isExperimentBeingCreated
         }
         aria-busy={
-          isExperimentRunning
+          isExperimentBeingCreated
         }
         onClick={() => {
           void handleRunExperiment();
         }}
         className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
-        {isExperimentRunning ? (
+        {isExperimentBeingCreated ? (
           <LoaderCircle className="h-4 w-4 animate-spin" />
         ) : (
           <FlaskConical className="h-4 w-4" />
         )}
 
-        {isExperimentRunning
-          ? "Running integrated AFM experiment..."
+        {isExperimentBeingCreated
+          ? "Preparing experiment..."
           : "Run Experiment"}
       </button>
 
-      {experimentExecutionError ? (
+      {experimentCreationError ? (
         <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs leading-5 text-red-700">
           {
-            experimentExecutionError
+            experimentCreationError
           }
         </p>
       ) : null}
 
       <p className="mt-2 text-[10px] leading-4 text-[var(--text-tertiary)]">
-        Uses the AFM parameters shown
-        above to execute Track C
-        scientific physics and replay the
-        resulting trajectory through the
-        Track A EDU-AFM mechanism.
+        Creates and persists the configured
+        AFM experiment, then opens the
+        execution monitor.
       </p>
     </div>
   );
