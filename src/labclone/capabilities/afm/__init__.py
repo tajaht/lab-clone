@@ -16,6 +16,13 @@ from labclone.capabilities.afm.raster import (
     AFMRasterScanResult,
     run_afm_raster_scan,
 )
+from labclone.capabilities.afm.result import (
+    AFMRasterMetrics,
+    AFMRasterScientificResult,
+    build_afm_raster_scientific_result,
+    calculate_afm_raster_metrics,
+    create_afm_raster_dataset,
+)
 from labclone.capabilities.afm.sample import (
     AFMSampleState,
     create_step_edge_afm_sample_state,
@@ -31,14 +38,19 @@ from labclone.capabilities.afm.scanner import (
 
 __all__ = [
     "AFMLineScanResult",
+    "AFMRasterMetrics",
     "AFMRasterScanResult",
+    "AFMRasterScientificResult",
     "AFMSampleState",
     "FirstOrderZScanner",
     "PIDController",
     "SinglePointAFMForceFeedbackResult",
+    "build_afm_raster_scientific_result",
+    "calculate_afm_raster_metrics",
     "calculate_effective_elastic_modulus_pascals",
     "calculate_hertz_contact_force_newtons",
     "calculate_quasi_static_cantilever_deflection_meters",
+    "create_afm_raster_dataset",
     "create_step_edge_afm_sample_state",
     "create_uniform_afm_sample_state",
     "run_afm_line_scan",
