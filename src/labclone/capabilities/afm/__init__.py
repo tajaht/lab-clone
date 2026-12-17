@@ -7,6 +7,7 @@ from labclone.capabilities.afm.contact import (
     calculate_effective_elastic_modulus_pascals,
     calculate_hertz_contact_force_newtons,
 )
+from labclone.capabilities.afm.pid import PIDController
 from labclone.capabilities.afm.sample import (
     AFMSampleState,
     create_step_edge_afm_sample_state,
@@ -15,6 +16,7 @@ from labclone.capabilities.afm.sample import (
 
 __all__ = [
     "AFMSampleState",
+    "PIDController",
     "calculate_effective_elastic_modulus_pascals",
     "calculate_hertz_contact_force_newtons",
     "calculate_quasi_static_cantilever_deflection_meters",
