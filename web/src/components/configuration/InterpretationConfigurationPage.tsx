@@ -84,15 +84,15 @@ const mechanicalInterpretationPresentationFixtures:
 
 const initialExperimentConfigurationPresentationFixture:
   ExperimentConfigurationPresentationFixture = {
-    scanSizeXMicrometers: 5,
-    scanSizeYMicrometers: 5,
-    resolutionXPixelCount: 128,
-    resolutionYPixelCount: 128,
-    scanSpeedMicrometersPerSecond: 20,
-    forceSetpointNanonewtons: 5,
-    proportionalGain: 0.8,
-    integralGain: 0.15,
-    derivativeGain: 0.02,
+    scanSizeXMicrometers: 8,
+    scanSizeYMicrometers: 4,
+    resolutionXPixelCount: 17,
+    resolutionYPixelCount: 5,
+    scanSpeedMicrometersPerSecond: 50,
+    forceSetpointNanonewtons: 1,
+    proportionalGain: 0.1,
+    integralGain: 5,
+    derivativeGain: 0,
   };
 
 export function InterpretationConfigurationPage() {
@@ -755,7 +755,7 @@ function ExperimentConfigurationPanel({
             experimentConfiguration={
                 experimentConfigurationPresentationFixture
             }
-/>
+        />
 
         <Link
         href="/run"
@@ -853,7 +853,7 @@ function ConfigurationReadinessBar({
       <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs">
         <span>
           <strong>
-            Interpretation:
+            Presentation review:
           </strong>{" "}
           {acceptedInterpretationCount}/
           {totalInterpretationCount} accepted
@@ -861,22 +861,22 @@ function ConfigurationReadinessBar({
 
         <span>
           <strong>Component:</strong>{" "}
-          Preview fixture
+          cmp_edu_afm_001
         </span>
 
         <span>
           <strong>Capability:</strong>{" "}
-          AFM fixture
+          AFM contact mode
         </span>
 
         <span>
           <strong>Execution:</strong>{" "}
-          Backend unavailable
+          Track A + Track C
         </span>
       </div>
 
-      <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800">
-        Not ready to run
+      <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800">
+        Integrated execution enabled
       </span>
     </div>
   );
