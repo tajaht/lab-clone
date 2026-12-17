@@ -1,5 +1,8 @@
 """Atomic force microscopy scientific capability for LabClone."""
 
+from labclone.capabilities.afm.cantilever import (
+    calculate_quasi_static_cantilever_deflection_meters,
+)
 from labclone.capabilities.afm.contact import (
     calculate_effective_elastic_modulus_pascals,
     calculate_hertz_contact_force_newtons,
@@ -14,6 +17,7 @@ __all__ = [
     "AFMSampleState",
     "calculate_effective_elastic_modulus_pascals",
     "calculate_hertz_contact_force_newtons",
+    "calculate_quasi_static_cantilever_deflection_meters",
     "create_step_edge_afm_sample_state",
     "create_uniform_afm_sample_state",
 ]
