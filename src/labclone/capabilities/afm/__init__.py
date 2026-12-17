@@ -17,11 +17,16 @@ from labclone.capabilities.afm.sample import (
     create_step_edge_afm_sample_state,
     create_uniform_afm_sample_state,
 )
+from labclone.capabilities.afm.scan import (
+    AFMLineScanResult,
+    run_afm_line_scan,
+)
 from labclone.capabilities.afm.scanner import (
     FirstOrderZScanner,
 )
 
 __all__ = [
+    "AFMLineScanResult",
     "AFMSampleState",
     "FirstOrderZScanner",
     "PIDController",
@@ -31,5 +36,6 @@ __all__ = [
     "calculate_quasi_static_cantilever_deflection_meters",
     "create_step_edge_afm_sample_state",
     "create_uniform_afm_sample_state",
+    "run_afm_line_scan",
     "run_single_point_afm_force_feedback",
 ]
