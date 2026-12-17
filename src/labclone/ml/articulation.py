@@ -134,6 +134,11 @@ class PartPairArticulationClassifier(nn.Module):
             )
         )
 
+        embedding_sum_batch = (
+            parent_part_embedding_batch
+            + child_part_embedding_batch
+        )
+
         absolute_embedding_difference_batch = (
             torch.abs(
                 parent_part_embedding_batch
@@ -141,11 +146,16 @@ class PartPairArticulationClassifier(nn.Module):
             )
         )
 
+        embedding_elementwise_product_batch = (
+            parent_part_embedding_batch
+            * child_part_embedding_batch
+        )
+
         part_pair_feature_batch = torch.cat(
             (
-                parent_part_embedding_batch,
-                child_part_embedding_batch,
+                embedding_sum_batch,
                 absolute_embedding_difference_batch,
+                embedding_elementwise_product_batch,
             ),
             dim=1,
         )

@@ -211,3 +211,44 @@ def test_articulation_classifier_supports_backward_pass():
     assert torch.isfinite(
         joint_type_classification_loss
     )
+
+
+def test_articulation_classifier_is_invariant_to_part_order():
+    articulation_classifier = (
+        PartPairArticulationClassifier()
+    )
+
+    articulation_classifier.eval()
+
+    first_part_point_cloud_batch = torch.randn(
+        4,
+        128,
+        3,
+    )
+
+    second_part_point_cloud_batch = torch.randn(
+        4,
+        128,
+        3,
+    )
+
+    with torch.no_grad():
+        first_to_second_joint_type_logits = (
+            articulation_classifier(
+                first_part_point_cloud_batch,
+                second_part_point_cloud_batch,
+            )
+        )
+
+        second_to_first_joint_type_logits = (
+            articulation_classifier(
+                second_part_point_cloud_batch,
+                first_part_point_cloud_batch,
+            )
+        )
+
+    assert torch.allclose(
+        first_to_second_joint_type_logits,
+        second_to_first_joint_type_logits,
+        atol=1.0e-6,
+    )

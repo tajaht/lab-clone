@@ -43,17 +43,17 @@ class ArticulationBaselineTrainingConfiguration:
 
     best_checkpoint_path: str = (
         "checkpoints/"
-        "articulation_baseline_v001_best.pt"
+        "articulation_baseline_symmetric_v002_best.pt"
     )
 
     latest_checkpoint_path: str = (
         "checkpoints/"
-        "articulation_baseline_v001_latest.pt"
+        "articulation_baseline_symmetric_v002_latest.pt"
     )
 
     training_history_path: str = (
         "workspace/ml_training/"
-        "articulation_baseline_v001/"
+        "articulation_baseline_symmetric_v002/"
         "history.json"
     )
 
@@ -392,7 +392,7 @@ def save_training_checkpoint(
     torch.save(
         {
             "model_name": (
-                "articulation_baseline_v001"
+                "articulation_baseline_symmetric_v002"
             ),
             "completed_epoch_number": (
                 completed_epoch_number
@@ -435,7 +435,7 @@ def save_training_history(
 
     training_history_document = {
         "model_name": (
-            "articulation_baseline_v001"
+            "articulation_baseline_symmetric_v002"
         ),
         "git_commit_hash": git_commit_hash,
         "training_configuration": asdict(
