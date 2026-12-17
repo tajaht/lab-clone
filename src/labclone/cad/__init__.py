@@ -43,3 +43,10 @@ from .mechanical_review import (
     build_mechanical_review_report,
     save_mechanical_review_report,
 )
+
+from .mechanical_groups import (
+    MechanicalGroupingReport,
+    MechanicalPartGroup,
+    build_mechanical_grouping_report,
+    save_mechanical_grouping_report,
+)
