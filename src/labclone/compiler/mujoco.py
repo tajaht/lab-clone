@@ -343,6 +343,7 @@ def _append_body_mesh_geometry(
     *,
     rigid_body: RigidBody,
     body_index: int,
+    include_visual_geometry_in_mujoco: bool,
     mujoco_body_element,
     mujoco_asset_element,
     component_artifact_directory: Path,
@@ -353,7 +354,10 @@ def _append_body_mesh_geometry(
 ) -> None:
     """Append separate visual and collision mesh representations."""
 
-    if rigid_body.visual_mesh is not None:
+    if (
+        include_visual_geometry_in_mujoco
+        and rigid_body.visual_mesh is not None
+    ):
         visual_mesh_suffix = Path(
             rigid_body.visual_mesh
         ).suffix.lower()
@@ -464,6 +468,8 @@ def _append_body_mesh_geometry(
 def compile_component_to_mujoco(
     scientific_component: ScientificComponent,
     component_artifact_directory: str | Path,
+    *,
+    include_visual_geometry_in_mujoco: bool = True,
 ) -> CompiledMuJoCoComponent:
     """Compile a ScientificComponent into a MuJoCo model."""
 
@@ -720,6 +726,11 @@ def compile_component_to_mujoco(
                     labclone_body_identifier
                 ]
             ),
+
+            include_visual_geometry_in_mujoco=(
+                include_visual_geometry_in_mujoco
+            ),
+            
             mujoco_body_element=(
                 mujoco_body_element
             ),
