@@ -138,17 +138,41 @@ def import_cad(
                 .vals()
             )
 
-            if len(standalone_solids) != 1:
-
+            if not standalone_solids:
                 raise CADImportError(
-                    "Non-assembly STEP must contain "
-                    "exactly one solid"
+                    "Non-assembly STEP contains no solids"
                 ) from assembly_error
 
-            cad_assembly = cq.Assembly(
-                standalone_solids[0],
-                name="single_solid",
-            )
+            if len(standalone_solids) == 1:
+                cad_assembly = cq.Assembly(
+                    standalone_solids[0],
+                    name="single_solid",
+                )
+            else:
+                print(
+                    "[CAD] non-assembly STEP contains "
+                    f"{len(standalone_solids)} solids; "
+                    "creating flat multi-solid component",
+                    flush=True,
+                )
+
+                cad_assembly = cq.Assembly(
+                    name="flat_multi_solid_step",
+                )
+
+                for (
+                    standalone_solid_index,
+                    standalone_solid,
+                ) in enumerate(
+                    standalone_solids
+                ):
+                    cad_assembly.add(
+                        standalone_solid,
+                        name=(
+                            "standalone_solid_"
+                            f"{standalone_solid_index:04d}"
+                        ),
+                    )
 
         (output_directory / "meshes").mkdir(
             parents=True,
