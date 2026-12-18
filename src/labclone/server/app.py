@@ -37,9 +37,12 @@ from labclone.server.settings import (
 )
 
 
-LABCLONE_WEB_DEVELOPMENT_ORIGINS = (
+LABCLONE_WEB_ALLOWED_ORIGINS = (
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://labclone.org",
+    "https://www.labclone.org",
+    "https://labclone-web.vercel.app",
 )
 
 
@@ -91,7 +94,7 @@ def create_labclone_api_application(
     api_application.add_middleware(
         CORSMiddleware,
         allow_origins=list(
-            LABCLONE_WEB_DEVELOPMENT_ORIGINS
+            LABCLONE_WEB_ALLOWED_ORIGINS
         ),
         allow_credentials=True,
         allow_methods=["*"],
