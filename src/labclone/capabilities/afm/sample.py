@@ -278,6 +278,525 @@ def create_uniform_afm_sample_state(
         sample_poisson_ratio=sample_poisson_ratio_map,
     )
 
+def create_polymer_blend_afm_sample_state(
+    *,
+    scan_width_meters: float,
+    scan_height_meters: float,
+    scan_width_pixels: int,
+    scan_height_pixels: int,
+    random_seed: int = 20261217,
+    domain_count: int = 10,
+    matrix_elastic_modulus_pascals: float = 1.97e9,
+    domain_elastic_modulus_pascals: float = 101.2e6,
+    minimum_domain_diameter_meters: float = 0.50e-6,
+    maximum_domain_diameter_meters: float = 1.00e-6,
+    minimum_domain_height_meters: float = 45.0e-9,
+    maximum_domain_height_meters: float = 50.0e-9,
+    background_rms_roughness_meters: float = 1.0e-9,
+    roughness_correlation_length_meters: float = 120.0e-9,
+    matrix_poisson_ratio: float = 0.34,
+    domain_poisson_ratio: float = 0.35,
+) -> AFMSampleState:
+    """Create a deterministic literature-calibrated PS/LDPE benchmark.
+
+    The synthetic morphology represents raised LDPE-rich domains embedded
+    in a PS-rich matrix.
+
+    Literature-calibrated nominal ranges:
+        LDPE domain diameter:
+            0.50 to 1.00 micrometers
+
+        LDPE domain height:
+            45 to 50 nanometers
+
+        PS elastic modulus:
+            1.97 GPa
+
+        LDPE elastic modulus:
+            101.2 MPa
+
+    The generated sample is a synthetic benchmark rather than a
+    reconstruction of any published AFM image.
+    """
+
+    _validate_scan_grid_configuration(
+        scan_width_meters=scan_width_meters,
+        scan_height_meters=scan_height_meters,
+        scan_width_pixels=scan_width_pixels,
+        scan_height_pixels=scan_height_pixels,
+    )
+
+    if domain_count < 1:
+        raise ValueError(
+            "domain_count must be at least 1."
+        )
+
+    if (
+        minimum_domain_diameter_meters
+        <= 0.0
+    ):
+        raise ValueError(
+            "minimum_domain_diameter_meters "
+            "must be greater than zero."
+        )
+
+    if (
+        maximum_domain_diameter_meters
+        < minimum_domain_diameter_meters
+    ):
+        raise ValueError(
+            "maximum_domain_diameter_meters "
+            "must be greater than or equal to "
+            "minimum_domain_diameter_meters."
+        )
+
+    if (
+        maximum_domain_diameter_meters
+        >= min(
+            scan_width_meters,
+            scan_height_meters,
+        )
+    ):
+        raise ValueError(
+            "maximum_domain_diameter_meters "
+            "must be smaller than the scan dimensions."
+        )
+
+    if minimum_domain_height_meters <= 0.0:
+        raise ValueError(
+            "minimum_domain_height_meters "
+            "must be greater than zero."
+        )
+
+    if (
+        maximum_domain_height_meters
+        < minimum_domain_height_meters
+    ):
+        raise ValueError(
+            "maximum_domain_height_meters "
+            "must be greater than or equal to "
+            "minimum_domain_height_meters."
+        )
+
+    if (
+        matrix_elastic_modulus_pascals
+        <= 0.0
+        or domain_elastic_modulus_pascals
+        <= 0.0
+    ):
+        raise ValueError(
+            "Polymer elastic moduli must "
+            "be greater than zero."
+        )
+
+    if background_rms_roughness_meters < 0.0:
+        raise ValueError(
+            "background_rms_roughness_meters "
+            "cannot be negative."
+        )
+
+    if (
+        roughness_correlation_length_meters
+        <= 0.0
+    ):
+        raise ValueError(
+            "roughness_correlation_length_meters "
+            "must be greater than zero."
+        )
+
+    x_coordinates_meters = np.linspace(
+        -scan_width_meters / 2.0,
+        scan_width_meters / 2.0,
+        scan_width_pixels,
+        dtype=np.float64,
+    )
+
+    y_coordinates_meters = np.linspace(
+        -scan_height_meters / 2.0,
+        scan_height_meters / 2.0,
+        scan_height_pixels,
+        dtype=np.float64,
+    )
+
+    (
+        x_coordinate_grid_meters,
+        y_coordinate_grid_meters,
+    ) = np.meshgrid(
+        x_coordinates_meters,
+        y_coordinates_meters,
+    )
+
+    random_number_generator = (
+        np.random.default_rng(
+            random_seed
+        )
+    )
+
+    true_surface_height_meters = (
+        _create_correlated_surface_roughness_meters(
+            scan_width_meters=scan_width_meters,
+            scan_height_meters=scan_height_meters,
+            scan_width_pixels=scan_width_pixels,
+            scan_height_pixels=scan_height_pixels,
+            rms_roughness_meters=(
+                background_rms_roughness_meters
+            ),
+            correlation_length_meters=(
+                roughness_correlation_length_meters
+            ),
+            random_number_generator=(
+                random_number_generator
+            ),
+        )
+    )
+
+    elastic_modulus_pascals = np.full(
+        (
+            scan_height_pixels,
+            scan_width_pixels,
+        ),
+        matrix_elastic_modulus_pascals,
+        dtype=np.float64,
+    )
+
+    sample_poisson_ratio = np.full(
+        (
+            scan_height_pixels,
+            scan_width_pixels,
+        ),
+        matrix_poisson_ratio,
+        dtype=np.float64,
+    )
+
+    adhesion_energy_joules_per_square_meter = (
+        np.zeros(
+            (
+                scan_height_pixels,
+                scan_width_pixels,
+            ),
+            dtype=np.float64,
+        )
+    )
+
+    for domain_index in range(
+        domain_count
+    ):
+        nominal_domain_diameter_meters = (
+            random_number_generator.uniform(
+                minimum_domain_diameter_meters,
+                maximum_domain_diameter_meters,
+            )
+        )
+
+        domain_semi_major_axis_meters = (
+            nominal_domain_diameter_meters
+            / 2.0
+        )
+
+        domain_aspect_ratio = (
+            random_number_generator.uniform(
+                0.80,
+                1.0,
+            )
+        )
+
+        domain_semi_minor_axis_meters = (
+            domain_semi_major_axis_meters
+            * domain_aspect_ratio
+        )
+
+        domain_rotation_radians = (
+            random_number_generator.uniform(
+                0.0,
+                np.pi,
+            )
+        )
+
+        domain_center_x_meters = (
+            random_number_generator.uniform(
+                (
+                    -scan_width_meters
+                    / 2.0
+                    + domain_semi_major_axis_meters
+                ),
+                (
+                    scan_width_meters
+                    / 2.0
+                    - domain_semi_major_axis_meters
+                ),
+            )
+        )
+
+        domain_center_y_meters = (
+            random_number_generator.uniform(
+                (
+                    -scan_height_meters
+                    / 2.0
+                    + domain_semi_major_axis_meters
+                ),
+                (
+                    scan_height_meters
+                    / 2.0
+                    - domain_semi_major_axis_meters
+                ),
+            )
+        )
+
+        domain_height_meters = (
+            random_number_generator.uniform(
+                minimum_domain_height_meters,
+                maximum_domain_height_meters,
+            )
+        )
+
+        x_offset_meters = (
+            x_coordinate_grid_meters
+            - domain_center_x_meters
+        )
+
+        y_offset_meters = (
+            y_coordinate_grid_meters
+            - domain_center_y_meters
+        )
+
+        cosine_rotation = np.cos(
+            domain_rotation_radians
+        )
+
+        sine_rotation = np.sin(
+            domain_rotation_radians
+        )
+
+        rotated_x_offset_meters = (
+            cosine_rotation
+            * x_offset_meters
+            + sine_rotation
+            * y_offset_meters
+        )
+
+        rotated_y_offset_meters = (
+            -sine_rotation
+            * x_offset_meters
+            + cosine_rotation
+            * y_offset_meters
+        )
+
+        normalized_domain_radius = np.sqrt(
+            (
+                rotated_x_offset_meters
+                / domain_semi_major_axis_meters
+            )
+            ** 2
+            + (
+                rotated_y_offset_meters
+                / domain_semi_minor_axis_meters
+            )
+            ** 2
+        )
+
+        is_inside_domain = (
+            normalized_domain_radius
+            <= 1.0
+        )
+
+        smooth_domain_height_fraction = (
+            0.5
+            * (
+                1.0
+                - np.tanh(
+                    (
+                        normalized_domain_radius
+                        - 0.86
+                    )
+                    / 0.05
+                )
+            )
+        )
+
+        candidate_domain_surface_meters = (
+            true_surface_height_meters
+            + (
+                domain_height_meters
+                * smooth_domain_height_fraction
+            )
+        )
+
+        true_surface_height_meters = (
+            np.where(
+                is_inside_domain,
+                np.maximum(
+                    true_surface_height_meters,
+                    candidate_domain_surface_meters,
+                ),
+                true_surface_height_meters,
+            )
+        )
+
+        elastic_modulus_pascals[
+            is_inside_domain
+        ] = (
+            domain_elastic_modulus_pascals
+        )
+
+        sample_poisson_ratio[
+            is_inside_domain
+        ] = domain_poisson_ratio
+
+    return AFMSampleState(
+        x_coordinates_meters=(
+            x_coordinates_meters
+        ),
+        y_coordinates_meters=(
+            y_coordinates_meters
+        ),
+        true_surface_height_meters=(
+            true_surface_height_meters
+        ),
+        sample_elastic_modulus_pascals=(
+            elastic_modulus_pascals
+        ),
+        sample_adhesion_energy_joules_per_square_meter=(
+            adhesion_energy_joules_per_square_meter
+        ),
+        sample_poisson_ratio=(
+            sample_poisson_ratio
+        ),
+    )
+
+def _create_correlated_surface_roughness_meters(
+    *,
+    scan_width_meters: float,
+    scan_height_meters: float,
+    scan_width_pixels: int,
+    scan_height_pixels: int,
+    rms_roughness_meters: float,
+    correlation_length_meters: float,
+    random_number_generator: np.random.Generator,
+) -> FloatArray:
+    """Generate deterministic spatially correlated surface roughness."""
+
+    if rms_roughness_meters == 0.0:
+        return np.zeros(
+            (
+                scan_height_pixels,
+                scan_width_pixels,
+            ),
+            dtype=np.float64,
+        )
+
+    uncorrelated_surface_noise = (
+        random_number_generator.normal(
+            loc=0.0,
+            scale=1.0,
+            size=(
+                scan_height_pixels,
+                scan_width_pixels,
+            ),
+        )
+    )
+
+    x_pixel_spacing_meters = (
+        scan_width_meters
+        / (
+            scan_width_pixels
+            - 1
+        )
+    )
+
+    y_pixel_spacing_meters = (
+        scan_height_meters
+        / (
+            scan_height_pixels
+            - 1
+        )
+    )
+
+    x_spatial_frequencies = (
+        np.fft.rfftfreq(
+            scan_width_pixels,
+            d=x_pixel_spacing_meters,
+        )
+    )
+
+    y_spatial_frequencies = (
+        np.fft.fftfreq(
+            scan_height_pixels,
+            d=y_pixel_spacing_meters,
+        )
+    )
+
+    (
+        x_spatial_frequency_grid,
+        y_spatial_frequency_grid,
+    ) = np.meshgrid(
+        x_spatial_frequencies,
+        y_spatial_frequencies,
+    )
+
+    spatial_frequency_squared = (
+        x_spatial_frequency_grid
+        ** 2
+        + y_spatial_frequency_grid
+        ** 2
+    )
+
+    gaussian_frequency_filter = np.exp(
+        -2.0
+        * np.pi
+        ** 2
+        * correlation_length_meters
+        ** 2
+        * spatial_frequency_squared
+    )
+
+    correlated_surface_roughness = (
+        np.fft.irfft2(
+            (
+                np.fft.rfft2(
+                    uncorrelated_surface_noise
+                )
+                * gaussian_frequency_filter
+            ),
+            s=(
+                scan_height_pixels,
+                scan_width_pixels,
+            ),
+        )
+    )
+
+    correlated_surface_roughness -= (
+        np.mean(
+            correlated_surface_roughness
+        )
+    )
+
+    generated_rms_roughness_meters = (
+        float(
+            np.sqrt(
+                np.mean(
+                    correlated_surface_roughness
+                    ** 2
+                )
+            )
+        )
+    )
+
+    if generated_rms_roughness_meters == 0.0:
+        raise RuntimeError(
+            "Correlated roughness generation "
+            "produced zero variance."
+        )
+
+    correlated_surface_roughness *= (
+        rms_roughness_meters
+        / generated_rms_roughness_meters
+    )
+
+    return np.asarray(
+        correlated_surface_roughness,
+        dtype=np.float64,
+    )
+
 
 def create_step_edge_afm_sample_state(
     *,

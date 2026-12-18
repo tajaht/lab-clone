@@ -16,8 +16,9 @@ node_modules/
 .next/
 
 # Runtime artifacts
-workspace/
+/workspace/
 lab-clone.code-workspace
+
 
 # ML checkpoints
 checkpoints/

@@ -7,6 +7,7 @@ from labclone.capabilities.afm.sample import (
     AFMSampleState,
     create_step_edge_afm_sample_state,
     create_uniform_afm_sample_state,
+    create_polymer_blend_afm_sample_state,
 )
 
 
@@ -106,6 +107,116 @@ def test_step_edge_afm_sample_contains_known_ground_truth_step() -> None:
         step_height_meters,
     )
 
+def test_polymer_blend_sample_is_reproducible() -> None:
+    first_sample_state = (
+        create_polymer_blend_afm_sample_state(
+            scan_width_meters=8.0e-6,
+            scan_height_meters=4.0e-6,
+            scan_width_pixels=81,
+            scan_height_pixels=41,
+            random_seed=42,
+        )
+    )
+
+    second_sample_state = (
+        create_polymer_blend_afm_sample_state(
+            scan_width_meters=8.0e-6,
+            scan_height_meters=4.0e-6,
+            scan_width_pixels=81,
+            scan_height_pixels=41,
+            random_seed=42,
+        )
+    )
+
+    np.testing.assert_allclose(
+        first_sample_state
+        .true_surface_height_meters,
+        second_sample_state
+        .true_surface_height_meters,
+    )
+
+    np.testing.assert_allclose(
+        first_sample_state
+        .sample_elastic_modulus_pascals,
+        second_sample_state
+        .sample_elastic_modulus_pascals,
+    )
+
+
+def test_polymer_blend_sample_contains_literature_calibrated_phases() -> None:
+    afm_sample_state = (
+        create_polymer_blend_afm_sample_state(
+            scan_width_meters=8.0e-6,
+            scan_height_meters=4.0e-6,
+            scan_width_pixels=81,
+            scan_height_pixels=41,
+            random_seed=7,
+        )
+    )
+
+    unique_elastic_moduli_pascals = (
+        np.unique(
+            afm_sample_state
+            .sample_elastic_modulus_pascals
+        )
+    )
+
+    np.testing.assert_allclose(
+        unique_elastic_moduli_pascals,
+        np.array(
+            [
+                101.2e6,
+                1.97e9,
+            ]
+        ),
+    )
+
+    assert (
+        np.max(
+            afm_sample_state
+            .true_surface_height_meters
+        )
+        > 40.0e-9
+    )
+
+    assert (
+        np.min(
+            afm_sample_state
+            .true_surface_height_meters
+        )
+        < 0.0
+    )
+
+
+def test_polymer_blend_sample_changes_with_seed() -> None:
+    first_sample_state = (
+        create_polymer_blend_afm_sample_state(
+            scan_width_meters=8.0e-6,
+            scan_height_meters=4.0e-6,
+            scan_width_pixels=81,
+            scan_height_pixels=41,
+            random_seed=1,
+        )
+    )
+
+    second_sample_state = (
+        create_polymer_blend_afm_sample_state(
+            scan_width_meters=8.0e-6,
+            scan_height_meters=4.0e-6,
+            scan_width_pixels=81,
+            scan_height_pixels=41,
+            random_seed=2,
+        )
+    )
+
+    assert not np.allclose(
+        first_sample_state
+        .true_surface_height_meters,
+        second_sample_state
+        .true_surface_height_meters,
+        rtol=0.0,
+        atol=1.0e-12,
+    )
 
 def test_afm_sample_rejects_nonpositive_elastic_modulus() -> None:
     with pytest.raises(
