@@ -10,9 +10,12 @@ import {
   FlaskConical,
 } from "lucide-react";
 import { useState } from "react";
+import {
+  useSearchParams,
+} from "next/navigation";
 
+import { EngineeringWorkspaceViewport } from "@/components/workspace/EngineeringWorkspaceViewport";import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
 import { InterpretationConfigurationViewport } from "@/components/configuration/InterpretationConfigurationViewport";
-import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
 import { BackendConnectionStatusBadge } from "@/components/status/BackendConnectionStatusBadge";
 import { RunIntegratedAFMExperimentButton } from "@/components/configuration/RunIntegratedAFMExperimentButton";
 
@@ -86,9 +89,9 @@ const initialExperimentConfigurationPresentationFixture:
   ExperimentConfigurationPresentationFixture = {
     scanSizeXMicrometers: 8,
     scanSizeYMicrometers: 4,
-    resolutionXPixelCount: 17,
-    resolutionYPixelCount: 5,
-    scanSpeedMicrometersPerSecond: 50,
+    resolutionXPixelCount: 81,
+    resolutionYPixelCount: 41,
+    scanSpeedMicrometersPerSecond: 2,
     forceSetpointNanonewtons: 1,
     proportionalGain: 0.1,
     integralGain: 5,
@@ -96,7 +99,16 @@ const initialExperimentConfigurationPresentationFixture:
   };
 
 export function InterpretationConfigurationPage() {
-  const [
+
+    const searchParameters =
+    useSearchParams();
+
+    const isGenericConfiguration =
+        searchParameters.get(
+        "mode",
+        ) === "generic";
+
+    const [
     selectedComponentIdentifier,
     setSelectedComponentIdentifier,
   ] = useState("stage-x");
@@ -173,8 +185,12 @@ export function InterpretationConfigurationPage() {
         <div className="mx-auto flex max-w-[1700px] items-center justify-between gap-5 px-6 py-4">
           <div className="flex items-center gap-5">
             <Link
-              href="/workspace"
-              aria-label="Return to Engineering Workspace"
+                href={
+                    isGenericConfiguration
+                    ? "/workspace?mode=generic"
+                    : "/workspace"
+                }
+                aria-label="Return to Engineering Workspace"
               title="Return to Engineering Workspace"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--panel-border)] text-[var(--text-secondary)] transition hover:bg-[var(--surface-secondary)]"
             >
@@ -282,16 +298,23 @@ export function InterpretationConfigurationPage() {
                 </span>
               </div>
 
-              <div className="min-h-0 flex-1">
+              {isGenericConfiguration ? (
                 <InterpretationConfigurationViewport
-                  selectedComponentIdentifier={
+                    selectedComponentIdentifier={
                     selectedComponentIdentifier
-                  }
-                  selectedPredictedAxis={
-                    selectedMechanicalInterpretation.predictedAxis
-                  }
+                    }
+                    selectedPredictedAxis={
+                    selectedMechanicalInterpretation
+                        .predictedAxis
+                    }
                 />
-              </div>
+                ) : (
+                <EngineeringWorkspaceViewport
+                    selectedComponentIdentifier={
+                    selectedComponentIdentifier
+                    }
+                />
+                )}
             </section>
 
             <ExperimentConfigurationPanel

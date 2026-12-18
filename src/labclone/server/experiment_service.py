@@ -11,7 +11,7 @@ from uuid import uuid4
 from labclone.capabilities.afm import (
     AFMCapability,
     AFMContactModeConfiguration,
-    create_step_edge_afm_sample_state,
+    create_polymer_blend_afm_sample_state,
 )
 from labclone.integration.afm_experiment_orchestrator import (
     AFMExperimentOrchestrator,
@@ -108,7 +108,7 @@ class AFMExperimentExecutionService:
         )
 
         afm_sample_state = (
-            create_step_edge_afm_sample_state(
+            create_polymer_blend_afm_sample_state(
                 scan_width_meters=(
                     request
                     .sample
@@ -129,31 +129,8 @@ class AFMExperimentExecutionService:
                     .sample
                     .scan_height_pixels
                 ),
-                sample_elastic_modulus_pascals=(
-                    request
-                    .sample
-                    .sample_elastic_modulus_pascals
-                ),
-                step_height_meters=(
-                    request
-                    .sample
-                    .step_height_meters
-                ),
-                step_x_position_meters=(
-                    request
-                    .sample
-                    .step_x_position_meters
-                ),
-                sample_adhesion_energy_joules_per_square_meter=(
-                    request
-                    .sample
-                    .sample_adhesion_energy_joules_per_square_meter
-                ),
-                sample_poisson_ratio=(
-                    request
-                    .sample
-                    .sample_poisson_ratio
-                ),
+                random_seed=20261217,
+                domain_count=10,
             )
         )
 

@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
+import { InterpretationConfigurationViewport } from "@/components/configuration/InterpretationConfigurationViewport";
+import { OctScannerViewport } from "@/components/workspace/OctScannerViewport";
 import {
   Box,
   ChevronDown,
@@ -87,7 +92,19 @@ export function EngineeringWorkspacePage() {
   const router =
     useRouter();
 
+  const searchParameters =
+    useSearchParams();
+
+  const isGenericWorkspace =
+    searchParameters.get(
+      "mode",
+    ) === "generic";
+
   useEffect(() => {
+    if (isGenericWorkspace) {
+      return;
+    }
+
     const importedComponentIdentifier =
       sessionStorage.getItem(
         "labclone.importedComponentId",
@@ -102,13 +119,18 @@ export function EngineeringWorkspacePage() {
       );
     }
   }, [
+    isGenericWorkspace,
     router,
   ]);
-
   const [
     selectedComponentIdentifier,
     setSelectedComponentIdentifier,
   ] = useState("stage-x");
+
+  const [
+    isOctScannerPreviewVisible,
+    setIsOctScannerPreviewVisible,
+    ] = useState(false);
 
   const selectedWorkspaceComponent =
     previewWorkspaceComponents.find(
@@ -130,7 +152,7 @@ export function EngineeringWorkspacePage() {
         previewWorkspaceComponent.componentCategory ===
         "sample",
     );
-    
+
   return (
     <main className="min-h-screen bg-[#edf3f1] text-[var(--text-primary)]">
       <header className="border-b border-[var(--panel-border)] bg-white">
@@ -157,18 +179,24 @@ export function EngineeringWorkspacePage() {
               </p>
 
               <p className="mt-0.5 text-sm font-medium">
-                EDU-AFM1
-              </p>
+                {isGenericWorkspace
+                    ? "Generic Workspace"
+                    : "EDU-AFM1"}
+                </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
-                href="/configure"
+                href={
+                    isGenericWorkspace
+                    ? "/configure?mode=generic"
+                    : "/configure"
+                }
                 className="hidden rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90 sm:inline-flex"
-            >
+                >
                 Interpret & Configure →
-            </Link>
+                </Link>
 
             <div className="hidden items-center gap-2 md:flex">
                 <ConnectionStatusBadge
@@ -185,41 +213,160 @@ export function EngineeringWorkspacePage() {
       </header>
 
       <section className="mx-auto max-w-[1600px] px-6 py-6">
-        <div className="mb-4 rounded-xl border border-[#b9d9d1] bg-[#f5fbf9] px-4 py-3">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+        {!isGenericWorkspace ? (
+            <div className="mb-4 rounded-xl border border-[#b9d9d1] bg-[#f5fbf9] px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">
                     EDU-AFM1_M-Step.step imported
-                </p>
+                    </p>
 
-                <p className="mt-1 text-[11px] leading-5 text-[var(--text-secondary)]">
+                    <p className="mt-1 text-[11px] leading-5 text-[var(--text-secondary)]">
                     Loaded from the validated cached CAD
                     processing pipeline into component
                     cmp_edu_afm_001.
-                </p>
+                    </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2 text-[10px]">
-                <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
+                    <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
                     85 CAD occurrences
-                </span>
+                    </span>
 
-                <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
+                    <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
                     CAD-derived geometry
-                </span>
+                    </span>
 
-                <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
+                    <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
                     MuJoCo-ready
-                </span>
+                    </span>
+                </div>
                 </div>
             </div>
-            </div>
+            ) : null}
 
         <ArticulationPredictionPanel
-            componentIdentifier="cmp_cad_stage"
-            />
+  componentIdentifier="cmp_cad_stage"
+/>
 
-        <div className="overflow-x-auto rounded-2xl border border-[var(--panel-border)] bg-white shadow-sm">
+{!isGenericWorkspace ? (
+  <section className="mb-4 rounded-xl border border-[#cdd8d4] bg-white px-4 py-3 shadow-sm">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-tertiary)]">
+          Additional imported hardware
+        </p>
+
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <p className="text-sm font-semibold text-[var(--text-primary)]">
+            Thorlabs OCTG9 Scanner
+          </p>
+
+          <span className="rounded-full border border-[#b9d9d1] bg-[#f5fbf9] px-2.5 py-1 text-[10px] font-medium text-[var(--accent-strong)]">
+            CAD ingestion proof
+          </span>
+        </div>
+
+        <p className="mt-1 text-[11px] leading-5 text-[var(--text-secondary)]">
+          GAN111C1-Scanner-Step.step was imported
+          through the LabClone CAD pipeline as
+          component cmp_thorlabs_octg9_scanner_001.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 text-[10px]">
+        <span className="rounded-full border border-[var(--panel-border)] bg-[#f8faf9] px-2.5 py-1">
+          40 CAD solids
+        </span>
+
+        <span className="rounded-full border border-[var(--panel-border)] bg-[#f8faf9] px-2.5 py-1">
+          Flat multi-solid STEP
+        </span>
+
+        <span className="rounded-full border border-[var(--panel-border)] bg-[#f8faf9] px-2.5 py-1">
+          SI normalized
+        </span>
+
+        <button
+            type="button"
+            onClick={() => {
+                setIsOctScannerPreviewVisible(
+                (
+                    currentPreviewVisibility,
+                ) =>
+                    !currentPreviewVisibility,
+                );
+            }}
+            className="rounded-full border border-[var(--accent)] bg-[var(--accent)] px-3 py-1 font-semibold text-white transition hover:opacity-90"
+            >
+            {isOctScannerPreviewVisible
+                ? "Hide 3D preview"
+                : "View OCT in 3D"}
+            </button>
+
+        <a
+          href="/demo/thorlabs-oct/cad_manifest.json"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-full border border-[var(--accent)] bg-white px-3 py-1 font-semibold text-[var(--accent-strong)] transition hover:bg-[var(--accent-soft)]"
+        >
+          View manifest
+        </a>
+      </div>
+    </div>
+
+    <p className="mt-2 border-t border-[var(--panel-border)] pt-2 text-[10px] leading-4 text-[var(--text-tertiary)]">
+      Demonstrates second-vendor hardware ingestion.
+      OCT scientific measurement physics and runtime
+      integration are not implemented in this demo.
+    </p>
+  </section>
+) : null}
+
+{(
+  !isGenericWorkspace
+  && isOctScannerPreviewVisible
+) ? (
+  <section className="mb-4 rounded-xl border border-[var(--panel-border)] bg-white p-4 shadow-sm">
+    <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <p className="text-sm font-semibold text-[var(--text-primary)]">
+          Thorlabs OCTG9 Scanner
+        </p>
+
+        <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+          CAD-derived 3D geometry from
+          cmp_thorlabs_octg9_scanner_001.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2 text-[10px]">
+        <span className="rounded-full border border-[var(--panel-border)] bg-[#f8faf9] px-2.5 py-1">
+          40 imported solids
+        </span>
+
+        <span className="rounded-full border border-[var(--panel-border)] bg-[#f8faf9] px-2.5 py-1">
+          Real vendor CAD
+        </span>
+
+        <span className="rounded-full border border-[var(--panel-border)] bg-[#f8faf9] px-2.5 py-1">
+          Geometry preview only
+        </span>
+      </div>
+    </div>
+
+    <OctScannerViewport />
+
+    <p className="mt-3 text-[10px] leading-4 text-[var(--text-tertiary)]">
+      Geometry was produced by the same LabClone
+      STEP ingestion pipeline used for the EDU-AFM.
+      OCT measurement physics and execution are not
+      implemented in this demonstration.
+    </p>
+  </section>
+) : null}
+
+<div className="overflow-x-auto rounded-2xl border border-[var(--panel-border)] bg-white shadow-sm">
           <div
             className="grid min-h-[650px] min-w-[1100px]"
             style={{
@@ -255,17 +402,37 @@ export function EngineeringWorkspacePage() {
                 </div>
 
                 <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-medium text-[var(--accent-strong)]">
-                  EDU-AFM1
-                </span>
+                    {isGenericWorkspace
+                        ? "Generic Component"
+                        : "EDU-AFM1"}
+                    </span>
               </div>
 
-              <div className="min-h-0 flex-1">
-                <EngineeringWorkspaceViewport
-                  selectedComponentIdentifier={
+              {isGenericWorkspace ? (
+                <InterpretationConfigurationViewport
+                    selectedComponentIdentifier={
                     selectedComponentIdentifier
-                  }
+                    }
+                    selectedPredictedAxis={
+                    selectedComponentIdentifier
+                    === "stage-x"
+                        ? "x"
+                        : selectedComponentIdentifier
+                        === "stage-y"
+                        ? "y"
+                        : selectedComponentIdentifier
+                            === "stage-z"
+                            ? "z"
+                            : null
+                    }
                 />
-              </div>
+                ) : (
+                <EngineeringWorkspaceViewport
+                    selectedComponentIdentifier={
+                    selectedComponentIdentifier
+                    }
+                />
+                )}
             </section>
 
             <PropertiesPanel

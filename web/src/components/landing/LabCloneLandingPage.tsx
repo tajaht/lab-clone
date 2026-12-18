@@ -128,7 +128,7 @@ export function LabCloneLandingPage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/workspace"
+                href="/workspace?mode=generic"
                 className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[#07130f] transition hover:bg-[#1ab994]"
               >
                 Open Workspace

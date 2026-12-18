@@ -14,6 +14,7 @@ import Link from "next/link";
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -31,6 +32,8 @@ import {
   type PersistedAFMRunPresentation,
   type PersistedAFMTopographyCell,
 } from "@/lib/results/buildPersistedAFMRunPresentation";
+
+import { LiteratureConstrainedAFMReferenceSection } from "@/components/results/LiteratureConstrainedAFMReferenceSection";
 
 
 interface PersistedRunResultsViewProps {
@@ -235,6 +238,8 @@ export function PersistedRunResultsView({
             setSelectedTopographyCellIndex
           }
         />
+
+        <LiteratureConstrainedAFMReferenceSection />
 
         <ScientificSignalsSection
           persistedRunPresentation={
@@ -609,14 +614,14 @@ function NanomechanicalPropertiesSection({
             metricValue={`${persistedRunPresentation.meanEffectiveElasticModulusGigapascals.toFixed(3)} GPa`}
           />
 
-          <NanomechanicalSummaryBadge
+          {/* <NanomechanicalSummaryBadge
             metricName="Mean adhesion energy"
             metricValue={`${persistedRunPresentation.meanAdhesionEnergyJoulesPerSquareMeter.toFixed(3)} J/m²`}
-          />
+          /> */}
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-5">
+      <div className="mt-10 grid grid-cols-2 gap-5">
         <PersistedScientificHeatmapCard
           heatmapTitle="Effective Elastic Modulus"
           heatmapSubtitle="Effective Hertz contact modulus"
@@ -633,7 +638,7 @@ function NanomechanicalPropertiesSection({
           }
         />
 
-        <PersistedScientificHeatmapCard
+        {/* <PersistedScientificHeatmapCard
           heatmapTitle="Adhesion Energy Parameter"
           heatmapSubtitle="Sample-state input; not used by Hertz contact"
           heatmapChannel="adhesion-energy"
@@ -647,7 +652,7 @@ function NanomechanicalPropertiesSection({
           onSelectedTopographyCellIndexChange={
             onSelectedTopographyCellIndexChange
           }
-        />
+        /> */}
       </div>
     </section>
   );
@@ -722,21 +727,170 @@ function PersistedScientificHeatmapCard({
     selectedTopographyCellIndex: number,
   ) => void;
 }) {
-  const displayedValues =
+  const rasterCanvasReference =
+    useRef<HTMLCanvasElement | null>(
+      null,
+    );
+
+  const scanWidthPixelCount =
+    persistedRunPresentation
+      .scanWidthPixelCount;
+
+  const scanHeightPixelCount =
+    Math.max(
+      1,
+      Math.round(
+        persistedRunPresentation
+          .topographyCells.length
+        / scanWidthPixelCount,
+      ),
+    );
+
+  const [
+    minimumDisplayedValue,
+    maximumDisplayedValue,
+  ] = getHeatmapDisplayRange(
+    persistedRunPresentation,
+    heatmapChannel,
+  );
+
+  const xPositionsMicrometers =
     persistedRunPresentation
       .topographyCells.map(
         (topographyCell) =>
-          getHeatmapCellValue(
-            topographyCell,
-            heatmapChannel,
-          ),
+          topographyCell
+            .xPositionMicrometers,
       );
 
-  const minimumDisplayedValue =
-    Math.min(...displayedValues);
+  const yPositionsMicrometers =
+    persistedRunPresentation
+      .topographyCells.map(
+        (topographyCell) =>
+          topographyCell
+            .yPositionMicrometers,
+      );
 
-  const maximumDisplayedValue =
-    Math.max(...displayedValues);
+  const minimumXPositionMicrometers =
+    Math.min(
+      ...xPositionsMicrometers,
+    );
+
+  const maximumXPositionMicrometers =
+    Math.max(
+      ...xPositionsMicrometers,
+    );
+
+  const minimumYPositionMicrometers =
+    Math.min(
+      ...yPositionsMicrometers,
+    );
+
+  const maximumYPositionMicrometers =
+    Math.max(
+      ...yPositionsMicrometers,
+    );
+
+  const physicalRasterWidthMicrometers =
+    Math.max(
+      maximumXPositionMicrometers
+        - minimumXPositionMicrometers,
+      Number.EPSILON,
+    );
+
+  const physicalRasterHeightMicrometers =
+    Math.max(
+      maximumYPositionMicrometers
+        - minimumYPositionMicrometers,
+      Number.EPSILON,
+    );
+
+  const selectedTopographyCell =
+    persistedRunPresentation
+      .topographyCells.find(
+        (topographyCell) =>
+          topographyCell.cellIndex
+          === selectedTopographyCellIndex,
+      );
+
+  useEffect(() => {
+    const rasterCanvas =
+      rasterCanvasReference.current;
+
+    if (!rasterCanvas) {
+      return;
+    }
+
+    rasterCanvas.width =
+      scanWidthPixelCount;
+
+    rasterCanvas.height =
+      scanHeightPixelCount;
+
+    const rasterDrawingContext =
+      rasterCanvas.getContext(
+        "2d",
+      );
+
+    if (!rasterDrawingContext) {
+      return;
+    }
+
+    rasterDrawingContext.clearRect(
+      0,
+      0,
+      scanWidthPixelCount,
+      scanHeightPixelCount,
+    );
+
+    for (
+      const topographyCell
+      of persistedRunPresentation
+        .topographyCells
+    ) {
+      const displayedValue =
+        getHeatmapCellValue(
+          topographyCell,
+          heatmapChannel,
+        );
+
+      const displayedRasterRowIndex =
+        scanHeightPixelCount
+        - 1
+        - topographyCell.rowIndex;
+
+      rasterDrawingContext.fillStyle =
+        getHeatmapCellColor(
+          displayedValue,
+          minimumDisplayedValue,
+          maximumDisplayedValue,
+          heatmapChannel,
+        );
+
+      rasterDrawingContext.fillRect(
+        topographyCell.columnIndex,
+        displayedRasterRowIndex,
+        1,
+        1,
+      );
+    }
+  }, [
+    heatmapChannel,
+    maximumDisplayedValue,
+    minimumDisplayedValue,
+    persistedRunPresentation,
+    scanHeightPixelCount,
+    scanWidthPixelCount,
+  ]);
+
+  const selectedDisplayedRowIndex =
+    selectedTopographyCell
+      ? (
+          scanHeightPixelCount
+          - 1
+          - selectedTopographyCell
+            .rowIndex
+        )
+      : null;
 
   return (
     <article className="rounded-xl border border-[var(--panel-border)] bg-[#f8faf9] p-4">
@@ -750,77 +904,326 @@ function PersistedScientificHeatmapCard({
         </p>
       </div>
 
-      <div
-        className="mt-4 grid aspect-square overflow-hidden rounded-lg border border-[var(--panel-border)] bg-white"
-        style={{
-          gridTemplateColumns:
-            `repeat(${persistedRunPresentation.scanWidthPixelCount}, minmax(0, 1fr))`,
-        }}
-      >
-        {persistedRunPresentation
-          .topographyCells.map(
-            (topographyCell) => {
-              const displayedValue =
-                getHeatmapCellValue(
-                  topographyCell,
-                  heatmapChannel,
+      <div className="mt-4 grid grid-cols-[34px_minmax(0,1fr)] gap-2">
+        <div className="flex flex-col items-end justify-between py-1 text-[9px] text-[var(--text-tertiary)]">
+          <span>
+            {
+              maximumYPositionMicrometers
+                .toFixed(2)
+            }
+          </span>
+
+          <span className="-rotate-90 whitespace-nowrap">
+            Y (µm)
+          </span>
+
+          <span>
+            {
+              minimumYPositionMicrometers
+                .toFixed(2)
+            }
+          </span>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            aria-label={`Inspect ${heatmapTitle} raster`}
+            title="Click the raster to inspect a persisted AFM data point."
+            onClick={(event) => {
+              const rasterBounds =
+                event.currentTarget
+                  .getBoundingClientRect();
+
+              const normalizedXPosition =
+                Math.max(
+                  0,
+                  Math.min(
+                    0.999999,
+                    (
+                      event.clientX
+                      - rasterBounds.left
+                    )
+                    / rasterBounds.width,
+                  ),
                 );
 
-              const isCellSelected =
-                topographyCell.cellIndex
-                === selectedTopographyCellIndex;
+              const normalizedYPosition =
+                Math.max(
+                  0,
+                  Math.min(
+                    0.999999,
+                    (
+                      event.clientY
+                      - rasterBounds.top
+                    )
+                    / rasterBounds.height,
+                  ),
+                );
 
-              return (
-                <button
-                  key={
-                    topographyCell.cellIndex
-                  }
-                  type="button"
-                  aria-label={`Select row ${topographyCell.rowIndex}, column ${topographyCell.columnIndex}`}
-                  title={`${displayedValue.toFixed(4)} ${heatmapUnit}`}
-                  onClick={() => {
-                    onSelectedTopographyCellIndexChange(
+              const selectedColumnIndex =
+                Math.floor(
+                  normalizedXPosition
+                  * scanWidthPixelCount,
+                );
+
+              const displayedRowIndex =
+                Math.floor(
+                  normalizedYPosition
+                  * scanHeightPixelCount,
+                );
+
+              const selectedRowIndex =
+                scanHeightPixelCount
+                - 1
+                - displayedRowIndex;
+
+              const selectedCell =
+                persistedRunPresentation
+                  .topographyCells.find(
+                    (topographyCell) =>
                       topographyCell
-                        .cellIndex,
-                    );
-                  }}
-                  className={
-                    isCellSelected
-                      ? "relative z-10 outline outline-2 outline-offset-[-2px] outline-[#17201d]"
-                      : ""
-                  }
-                  style={{
-                    backgroundColor:
-                      getHeatmapCellColor(
-                        displayedValue,
-                        minimumDisplayedValue,
-                        maximumDisplayedValue,
-                        heatmapChannel,
-                      ),
-                  }}
-                />
-              );
-            },
-          )}
+                        .rowIndex
+                        === selectedRowIndex
+                      && topographyCell
+                        .columnIndex
+                        === selectedColumnIndex,
+                  );
+
+              if (selectedCell) {
+                onSelectedTopographyCellIndexChange(
+                  selectedCell.cellIndex,
+                );
+              }
+            }}
+            className="relative block w-full overflow-hidden rounded-lg border border-[var(--panel-border)] bg-white"
+            style={{
+              aspectRatio:
+                `${physicalRasterWidthMicrometers} / ${physicalRasterHeightMicrometers}`,
+            }}
+          >
+            <canvas
+              ref={
+                rasterCanvasReference
+              }
+              className="absolute inset-0 h-full w-full"
+              style={{
+                imageRendering: "auto",
+              }}
+            />
+
+            {(
+              selectedTopographyCell
+              && selectedDisplayedRowIndex
+              !== null
+            ) ? (
+              <span
+                className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black bg-white/80 shadow-sm"
+                style={{
+                  left:
+                    `${
+                      (
+                        selectedTopographyCell
+                          .columnIndex
+                        + 0.5
+                      )
+                      / scanWidthPixelCount
+                      * 100
+                    }%`,
+                  top:
+                    `${
+                      (
+                        selectedDisplayedRowIndex
+                        + 0.5
+                      )
+                      / scanHeightPixelCount
+                      * 100
+                    }%`,
+                }}
+              />
+            ) : null}
+          </button>
+
+          <div className="mt-1.5 flex items-center justify-between text-[9px] text-[var(--text-tertiary)]">
+            <span>
+              {
+                minimumXPositionMicrometers
+                  .toFixed(2)
+              }
+            </span>
+
+            <span>
+              X (µm)
+            </span>
+
+            <span>
+              {
+                maximumXPositionMicrometers
+                  .toFixed(2)
+              }
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-[10px] text-[var(--text-tertiary)]">
-        <span>
-          {minimumDisplayedValue.toFixed(3)}
+      <div className="mt-3 flex items-center gap-2 text-[9px] text-[var(--text-tertiary)]">
+        <span className="tabular-nums">
+          {
+            minimumDisplayedValue
+              .toFixed(3)
+          }
+        </span>
+
+        <div
+          className="h-2 flex-1 rounded-full border border-black/5"
+          style={{
+            background:
+              getHeatmapColorbarBackground(
+                heatmapChannel,
+              ),
+          }}
+        />
+
+        <span className="tabular-nums">
+          {
+            maximumDisplayedValue
+              .toFixed(3)
+          }
         </span>
 
         <span>
           {heatmapUnit}
-        </span>
-
-        <span>
-          {maximumDisplayedValue.toFixed(3)}
         </span>
       </div>
     </article>
   );
 }
 
+
+function getHeatmapDisplayRange(
+  persistedRunPresentation:
+    PersistedAFMRunPresentation,
+  heatmapChannel: HeatmapChannel,
+): [number, number] {
+  if (
+    heatmapChannel === "true-height"
+    || heatmapChannel
+      === "measured-height"
+  ) {
+    const comparableHeightValues =
+      persistedRunPresentation
+        .topographyCells.flatMap(
+          (topographyCell) => [
+            topographyCell
+              .trueHeightNanometers,
+            topographyCell
+              .measuredHeightNanometers,
+          ],
+        );
+
+    return [
+      Math.min(
+        ...comparableHeightValues,
+      ),
+      Math.max(
+        ...comparableHeightValues,
+      ),
+    ];
+  }
+
+  const channelValues =
+    persistedRunPresentation
+      .topographyCells.map(
+        (topographyCell) =>
+          getHeatmapCellValue(
+            topographyCell,
+            heatmapChannel,
+          ),
+      );
+
+  if (
+    heatmapChannel
+    === "height-error"
+  ) {
+    const maximumAbsoluteError =
+      Math.max(
+        ...channelValues.map(
+          (channelValue) =>
+            Math.abs(
+              channelValue,
+            ),
+        ),
+        Number.EPSILON,
+      );
+
+    return [
+      -maximumAbsoluteError,
+      maximumAbsoluteError,
+    ];
+  }
+
+  return [
+    Math.min(
+      ...channelValues,
+    ),
+    Math.max(
+      ...channelValues,
+    ),
+  ];
+}
+
+
+function getHeatmapColorbarBackground(
+  heatmapChannel: HeatmapChannel,
+): string {
+  if (
+    heatmapChannel
+    === "height-error"
+  ) {
+    return (
+      "linear-gradient("
+      + "90deg, "
+      + "hsl(205 68% 46%), "
+      + "hsl(0 0% 96%), "
+      + "hsl(30 76% 46%)"
+      + ")"
+    );
+  }
+
+  if (
+    heatmapChannel
+    === "elastic-modulus"
+  ) {
+    return (
+      "linear-gradient("
+      + "90deg, "
+      + "hsl(235 55% 90%), "
+      + "hsl(180 55% 42%)"
+      + ")"
+    );
+  }
+
+  if (
+    heatmapChannel
+    === "adhesion-energy"
+  ) {
+    return (
+      "linear-gradient("
+      + "90deg, "
+      + "hsl(55 70% 91%), "
+      + "hsl(20 70% 43%)"
+      + ")"
+    );
+  }
+
+  return (
+    "linear-gradient("
+    + "90deg, "
+    + "hsl(42 55% 18%), "
+    + "hsl(34 83% 88%)"
+    + ")"
+    );
+}
 
 function getHeatmapCellValue(
   topographyCell:
@@ -970,12 +1373,15 @@ function getHeatmapCellColor(
   }
 
   return `hsl(${
-    188
-    - normalizedValue * 32
-  } 58% ${
-    88
-    - normalizedValue * 46
-  }%)`;
+    42
+    - normalizedValue * 8
+    } ${
+    55
+    + normalizedValue * 28
+    }% ${
+    18
+    + normalizedValue * 70
+    }%)`;
 }
 
 

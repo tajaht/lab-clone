@@ -10,7 +10,7 @@ const TRACK_A_MAXIMUM_SCAN_SIZE_MICROMETERS =
   20.0;
 
 const DEFAULT_FEEDBACK_SUBSTEPS_PER_PIXEL =
-  10;
+  25;
 
 const DEFAULT_INITIAL_SETTLING_SUBSTEPS =
   200;
@@ -158,12 +158,12 @@ export function buildIntegratedAFMExperimentRequest(
         0.005,
 
       minimum_scanner_z_position_meters:
-        0.0,
+        -100.0e-9,
 
-      maximum_scanner_z_position_meters:
-        2.0e-9,
+        maximum_scanner_z_position_meters:
+        100.0e-9,
 
-      initial_scanner_z_position_meters:
+        initial_scanner_z_position_meters:
         0.0,
     },
   };

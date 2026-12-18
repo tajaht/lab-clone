@@ -1,0 +1,1809 @@
+{
+  "component_id": "cmp_thorlabs_octg9_scanner_001",
+  "source_file": "GAN111C1-Scanner-Step.step",
+  "source_sha256": "89f80e0ee4fefa3ec39650563745bc8eab553916d5c5c3560d9e50f87d045a77",
+  "units": "m",
+  "assembly_root": "flat_multi_solid_step",
+  "parts": [
+    {
+      "id": "part_0000",
+      "name": "standalone_solid_0000",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0000"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.019980412673691248,
+        -0.01388891218,
+        -0.006285667373758331
+      ],
+      "bounds_max": [
+        -0.016441559412301552,
+        -0.01258891224,
+        -0.00344727408981202
+      ],
+      "visual_mesh": "meshes/part_0000.obj"
+    },
+    {
+      "id": "part_0001",
+      "name": "standalone_solid_0001",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0001"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.06215,
+        -0.01355,
+        -0.0097277
+      ],
+      "bounds_max": [
+        -0.059000000000000004,
+        0.051250000000000004,
+        0.0017277
+      ],
+      "visual_mesh": "meshes/part_0001.obj"
+    },
+    {
+      "id": "part_0002",
+      "name": "standalone_solid_0002",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0002"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.048001122946172,
+        0.03189899623841725,
+        0.00100826809597175
+      ],
+      "bounds_max": [
+        -0.028001122946172,
+        0.0567018980129544,
+        0.02085140329592105
+      ],
+      "visual_mesh": "meshes/part_0002.obj"
+    },
+    {
+      "id": "part_0003",
+      "name": "standalone_solid_0003",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0003"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.0209417150888101,
+        -0.01258891224,
+        -0.021007711734218303
+      ],
+      "bounds_max": [
+        0.0210509902412494,
+        -0.011,
+        0.0209862634549043
+      ],
+      "visual_mesh": "meshes/part_0003.obj"
+    },
+    {
+      "id": "part_0004",
+      "name": "standalone_solid_0004",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0004"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.00265,
+        0.057,
+        -0.0116453398266961
+      ],
+      "bounds_max": [
+        0.01265,
+        0.1453,
+        0.0036453398266960897
+      ],
+      "visual_mesh": "meshes/part_0004.obj"
+    },
+    {
+      "id": "part_0005",
+      "name": "standalone_solid_0005",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0005"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.04599999999999801,
+        0.036000000000000004,
+        -0.020997513456009528
+      ],
+      "bounds_max": [
+        -0.029999999999998,
+        0.0525,
+        -0.005002486543996469
+      ],
+      "visual_mesh": "meshes/part_0005.obj"
+    },
+    {
+      "id": "part_0006",
+      "name": "standalone_solid_0006",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0006"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.024249288343032936,
+        0.0485,
+        0.016250006550432093
+      ],
+      "bounds_max": [
+        -0.018750711656967064,
+        0.0565,
+        0.021749993449567906
+      ],
+      "visual_mesh": "meshes/part_0006.obj"
+    },
+    {
+      "id": "part_0007",
+      "name": "standalone_solid_0007",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0007"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.025500000000000002,
+        0.075,
+        -0.023550000000000012
+      ],
+      "bounds_max": [
+        0.0155,
+        0.092,
+        0.0155
+      ],
+      "visual_mesh": "meshes/part_0007.obj"
+    },
+    {
+      "id": "part_0008",
+      "name": "standalone_solid_0008",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0008"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.0062856650502634,
+        -0.01388891218,
+        0.01644156662751265
+      ],
+      "bounds_max": [
+        -0.003447271766317095,
+        -0.01258891224,
+        0.01998041988890235
+      ],
+      "visual_mesh": "meshes/part_0008.obj"
+    },
+    {
+      "id": "part_0009",
+      "name": "standalone_solid_0009",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0009"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.00215415276288781,
+        -0.01105000216684544,
+        0.016817004126978903
+      ],
+      "bounds_max": [
+        0.0020858472416791698,
+        -0.005600002094539623,
+        0.0204170048176942
+      ],
+      "visual_mesh": "meshes/part_0009.obj"
+    },
+    {
+      "id": "part_0010",
+      "name": "standalone_solid_0010",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0010"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.0151898990655729,
+        -0.01388891218,
+        0.01141204025528366
+      ],
+      "bounds_max": [
+        -0.011507992463919382,
+        -0.01258891224,
+        0.0150939427736124
+      ],
+      "visual_mesh": "meshes/part_0010.obj"
+    },
+    {
+      "id": "part_0011",
+      "name": "standalone_solid_0011",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0011"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.025500000000000002,
+        0.055,
+        -0.0235
+      ],
+      "bounds_max": [
+        0.0155,
+        0.078,
+        0.0155
+      ],
+      "visual_mesh": "meshes/part_0011.obj"
+    },
+    {
+      "id": "part_0012",
+      "name": "standalone_solid_0012",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0012"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.026000000000000002,
+        0.0525,
+        -0.031
+      ],
+      "bounds_max": [
+        0.023,
+        0.058,
+        0.023
+      ],
+      "visual_mesh": "meshes/part_0012.obj"
+    },
+    {
+      "id": "part_0013",
+      "name": "standalone_solid_0013",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0013"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.0466309700030743,
+        0.0462999999991813,
+        0.001400476687602534
+      ],
+      "bounds_max": [
+        -0.029369029996925748,
+        0.0490000000008187,
+        0.020599523312397453
+      ],
+      "visual_mesh": "meshes/part_0013.obj"
+    },
+    {
+      "id": "part_0014",
+      "name": "standalone_solid_0014",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0014"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.0291,
+        0.019435447894771748,
+        -0.0018946457857547843
+      ],
+      "bounds_max": [
+        0.0321,
+        0.024553299951765233,
+        0.0012495871229128927
+      ],
+      "visual_mesh": "meshes/part_0014.obj"
+    },
+    {
+      "id": "part_0015",
+      "name": "standalone_solid_0015",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0015"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.0164095079600477,
+        -0.01388891218,
+        -0.0062135071635243105
+      ],
+      "bounds_max": [
+        0.019948358842071398,
+        -0.01258891224,
+        -0.0033751109824691054
+      ],
+      "visual_mesh": "meshes/part_0015.obj"
+    },
+    {
+      "id": "part_0016",
+      "name": "standalone_solid_0016",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0016"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.01152328402488236,
+        -0.01388891218,
+        0.01138254549827744
+      ],
+      "bounds_max": [
+        0.0152051865432111,
+        -0.01258891224,
+        0.015064452099931
+      ],
+      "visual_mesh": "meshes/part_0016.obj"
+    },
+    {
+      "id": "part_0017",
+      "name": "standalone_solid_0017",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0017"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.01136313718324278,
+        -0.01388891218,
+        -0.0151327378388033
+      ],
+      "bounds_max": [
+        0.01504504378489635,
+        -0.01258891224,
+        -0.01145083532047454
+      ],
+      "visual_mesh": "meshes/part_0017.obj"
+    },
+    {
+      "id": "part_0018",
+      "name": "standalone_solid_0018",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0018"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.02424918891658226,
+        0.0485,
+        -0.029749999427510734
+      ],
+      "bounds_max": [
+        -0.01875081108341774,
+        0.0565,
+        -0.02425000057248927
+      ],
+      "visual_mesh": "meshes/part_0018.obj"
+    },
+    {
+      "id": "part_0019",
+      "name": "standalone_solid_0019",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0019"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.01994835246450125,
+        -0.01388891218,
+        0.003375154695957565
+      ],
+      "bounds_max": [
+        -0.01640950158247755,
+        -0.01258891224,
+        0.00621355087701276
+      ],
+      "visual_mesh": "meshes/part_0019.obj"
+    },
+    {
+      "id": "part_0020",
+      "name": "standalone_solid_0020",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0020"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.059000000000000004,
+        -0.017,
+        -0.034
+      ],
+      "bounds_max": [
+        0.026000000000000002,
+        0.0525,
+        0.026000000000000002
+      ],
+      "visual_mesh": "meshes/part_0020.obj"
+    },
+    {
+      "id": "part_0021",
+      "name": "standalone_solid_0021",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0021"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.00344727393558895,
+        -0.01388891218,
+        -0.0199804169718224
+      ],
+      "bounds_max": [
+        0.00628566721953526,
+        -0.01258891224,
+        -0.0164415637104327
+      ],
+      "visual_mesh": "meshes/part_0021.obj"
+    },
+    {
+      "id": "part_0022",
+      "name": "standalone_solid_0022",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0022"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.055849843007115825,
+        0.044650210167884605,
+        0.019725
+      ],
+      "bounds_max": [
+        -0.05115015699288418,
+        0.0493497898321154,
+        0.025725
+      ],
+      "visual_mesh": "meshes/part_0022.obj"
+    },
+    {
+      "id": "part_0023",
+      "name": "standalone_solid_0023",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0023"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.04574759116050433,
+        0.021877271887739,
+        -0.020750000000003002
+      ],
+      "bounds_max": [
+        -0.030252408839491676,
+        0.043877271887739,
+        -0.0052500000000030005
+      ],
+      "visual_mesh": "meshes/part_0023.obj"
+    },
+    {
+      "id": "part_0024",
+      "name": "standalone_solid_0024",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0024"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.003539409839971915,
+        -0.01388891218,
+        0.01637589279384035
+      ],
+      "bounds_max": [
+        0.00637780602102712,
+        -0.01258891224,
+        0.01991474367586405
+      ],
+      "visual_mesh": "meshes/part_0024.obj"
+    },
+    {
+      "id": "part_0025",
+      "name": "standalone_solid_0025",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0025"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.055849999999988124,
+        -0.01384926977162738,
+        -0.033725000000001
+      ],
+      "bounds_max": [
+        -0.05115000000001387,
+        -0.009150730228372622,
+        -0.027725000000001
+      ],
+      "visual_mesh": "meshes/part_0025.obj"
+    },
+    {
+      "id": "part_0026",
+      "name": "standalone_solid_0026",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0026"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.0155,
+        0.022751476385496124,
+        -0.00475
+      ],
+      "bounds_max": [
+        0.034,
+        0.03224852361450388,
+        0.00475
+      ],
+      "visual_mesh": "meshes/part_0026.obj"
+    },
+    {
+      "id": "part_0027",
+      "name": "standalone_solid_0027",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0027"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.00637780385175598,
+        -0.01388891218,
+        -0.019914741416180447
+      ],
+      "bounds_max": [
+        -0.00353940767070079,
+        -0.01258891224,
+        -0.01637589053415675
+      ],
+      "visual_mesh": "meshes/part_0027.obj"
+    },
+    {
+      "id": "part_0028",
+      "name": "standalone_solid_0028",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0028"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.03704422863405995,
+        -0.016800000000000002,
+        -0.03075
+      ],
+      "bounds_max": [
+        -0.018956159888439024,
+        -0.0167,
+        -0.01475
+      ],
+      "visual_mesh": "meshes/part_0028.obj"
+    },
+    {
+      "id": "part_0029",
+      "name": "standalone_solid_0029",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0029"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.06185,
+        0.03380045535414277,
+        -0.00819978118305184
+      ],
+      "bounds_max": [
+        -0.05385,
+        0.042199544645857234,
+        0.0001997811830518419
+      ],
+      "visual_mesh": "meshes/part_0029.obj"
+    },
+    {
+      "id": "part_0030",
+      "name": "standalone_solid_0030",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0030"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.05584956588235889,
+        0.04465003833104379,
+        -0.033725000000001
+      ],
+      "bounds_max": [
+        -0.05115043411764111,
+        0.049349961668956215,
+        -0.027725000000001
+      ],
+      "visual_mesh": "meshes/part_0030.obj"
+    },
+    {
+      "id": "part_0031",
+      "name": "standalone_solid_0031",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0031"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.015205185031337751,
+        -0.01388891218,
+        -0.015064449182853651
+      ],
+      "bounds_max": [
+        -0.01152328251300902,
+        -0.01258891224,
+        -0.011382542581200101
+      ],
+      "visual_mesh": "meshes/part_0031.obj"
+    },
+    {
+      "id": "part_0032",
+      "name": "standalone_solid_0032",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0032"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.05584998092218605,
+        -0.013849486579014431,
+        0.019725
+      ],
+      "bounds_max": [
+        -0.051150019077813955,
+        -0.009150513420985568,
+        0.025725
+      ],
+      "visual_mesh": "meshes/part_0032.obj"
+    },
+    {
+      "id": "part_0033",
+      "name": "standalone_solid_0033",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0033"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.0233,
+        0.0191009117271196,
+        -0.008398290887146682
+      ],
+      "bounds_max": [
+        0.0365,
+        0.0358990882728804,
+        0.008398290887146682
+      ],
+      "visual_mesh": "meshes/part_0033.obj"
+    },
+    {
+      "id": "part_0034",
+      "name": "standalone_solid_0034",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0034"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.016441561581579604,
+        -0.01388891218,
+        0.003447277006889995
+      ],
+      "bounds_max": [
+        0.019980414842969297,
+        -0.01258891224,
+        0.0062856702908363
+      ],
+      "visual_mesh": "meshes/part_0034.obj"
+    },
+    {
+      "id": "part_0035",
+      "name": "standalone_solid_0035",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0035"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.06185,
+        0.013800455354142769,
+        -0.00819978118305184
+      ],
+      "bounds_max": [
+        -0.05385,
+        0.02219954464585723,
+        0.000199781183051841
+      ],
+      "visual_mesh": "meshes/part_0035.obj"
+    },
+    {
+      "id": "part_0036",
+      "name": "standalone_solid_0036",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0036"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.0024,
+        0.077,
+        -0.011397699946806042
+      ],
+      "bounds_max": [
+        0.012400000000000001,
+        0.127,
+        0.003397699946806043
+      ],
+      "visual_mesh": "meshes/part_0036.obj"
+    },
+    {
+      "id": "part_0037",
+      "name": "standalone_solid_0037",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0037"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.057,
+        -0.015000000000000003,
+        -0.033735000000001
+      ],
+      "bounds_max": [
+        0.025750000000000023,
+        0.0505,
+        0.025724999999999023
+      ],
+      "visual_mesh": "meshes/part_0037.obj"
+    },
+    {
+      "id": "part_0038",
+      "name": "standalone_solid_0038",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0038"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        0.016250562815317504,
+        0.0485,
+        -0.0067499696099420844
+      ],
+      "bounds_max": [
+        0.021749437184682495,
+        0.0565,
+        -0.001250030390057916
+      ],
+      "visual_mesh": "meshes/part_0038.obj"
+    },
+    {
+      "id": "part_0039",
+      "name": "standalone_solid_0039",
+      "assembly_path": [
+        "flat_multi_solid_step",
+        "standalone_solid_0039"
+      ],
+      "source_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "normalized_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bounds_min": [
+        -0.042309999999998,
+        0.04820000000000001,
+        -0.017445765974591448
+      ],
+      "bounds_max": [
+        -0.033689999999998006,
+        0.057357022931430995,
+        -0.00869017094038871
+      ],
+      "visual_mesh": "meshes/part_0039.obj"
+    }
+  ]
+}
