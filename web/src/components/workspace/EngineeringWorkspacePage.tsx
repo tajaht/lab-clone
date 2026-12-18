@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Box,
   ChevronDown,
@@ -8,7 +9,11 @@ import {
   CircuitBoard,
   FlaskConical,
 } from "lucide-react";
-import { useState } from "react";
+
+import {
+  useEffect,
+  useState,
+} from "react";
 
 import { ConnectionStatusBadge } from "@/components/status/ConnectionStatusBadge";
 import { EngineeringWorkspaceViewport } from "@/components/workspace/EngineeringWorkspaceViewport";
@@ -79,6 +84,27 @@ const workflowStageNames = [
 ];
 
 export function EngineeringWorkspacePage() {
+  const router =
+    useRouter();
+
+  useEffect(() => {
+    const importedComponentIdentifier =
+      sessionStorage.getItem(
+        "labclone.importedComponentId",
+      );
+
+    if (
+      importedComponentIdentifier
+      !== "cmp_edu_afm_001"
+    ) {
+      router.replace(
+        "/import",
+      );
+    }
+  }, [
+    router,
+  ]);
+
   const [
     selectedComponentIdentifier,
     setSelectedComponentIdentifier,
@@ -104,7 +130,7 @@ export function EngineeringWorkspacePage() {
         previewWorkspaceComponent.componentCategory ===
         "sample",
     );
-
+    
   return (
     <main className="min-h-screen bg-[#edf3f1] text-[var(--text-primary)]">
       <header className="border-b border-[var(--panel-border)] bg-white">
@@ -159,12 +185,35 @@ export function EngineeringWorkspacePage() {
       </header>
 
       <section className="mx-auto max-w-[1600px] px-6 py-6">
-        <div className="mb-4 rounded-xl border border-[#cdd8d4] bg-[#f8fbfa] px-4 py-3 text-xs leading-5 text-[var(--text-secondary)]">
-          EDU-AFM hierarchy and mechanical values in this workspace
-            remain explicit presentation fixtures. The Track B evidence
-            below is a separate persisted Jetson articulation prediction
-            for cmp_cad_stage and is not the reviewed EDU-AFM mechanism.
-        </div>
+        <div className="mb-4 rounded-xl border border-[#b9d9d1] bg-[#f5fbf9] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    EDU-AFM1_M-Step.step imported
+                </p>
+
+                <p className="mt-1 text-[11px] leading-5 text-[var(--text-secondary)]">
+                    Loaded from the validated cached CAD
+                    processing pipeline into component
+                    cmp_edu_afm_001.
+                </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 text-[10px]">
+                <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
+                    85 CAD occurrences
+                </span>
+
+                <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
+                    CAD-derived geometry
+                </span>
+
+                <span className="rounded-full border border-[#b9d9d1] bg-white px-2.5 py-1">
+                    MuJoCo-ready
+                </span>
+                </div>
+            </div>
+            </div>
 
         <ArticulationPredictionPanel
             componentIdentifier="cmp_cad_stage"

@@ -1,157 +1,184 @@
 "use client";
 
 import {
+  Bounds,
   Grid,
   OrbitControls,
 } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
+import {
+  Canvas,
+  useLoader,
+} from "@react-three/fiber";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+} from "react";
+import {
+  Color,
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+} from "three";
+import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
+
 
 interface EngineeringWorkspaceViewportProps {
   selectedComponentIdentifier: string;
 }
 
+
 export function EngineeringWorkspaceViewport({
   selectedComponentIdentifier,
 }: EngineeringWorkspaceViewportProps) {
   return (
-    <div className="h-full min-h-[560px] w-full overflow-hidden bg-[#f8faf9]">
+    <div
+      data-selected-component={
+        selectedComponentIdentifier
+      }
+      className="h-full min-h-[520px] w-full bg-[#eef3f1]"
+    >
       <Canvas
         camera={{
-            position: [4.5, 3.5, 5.2],
-            fov: 40,
+          position: [
+            1.4,
+            1.0,
+            1.6,
+          ],
+          fov: 38,
+          near: 0.001,
+          far: 100,
         }}
       >
-        <ambientLight intensity={1.8} />
+        <color
+          attach="background"
+          args={["#eef3f1"]}
+        />
+
+        <ambientLight
+          intensity={1.6}
+        />
 
         <directionalLight
-          position={[5, 8, 5]}
-          intensity={2.2}
+          position={[
+            2.5,
+            4,
+            3,
+          ]}
+          intensity={2.5}
         />
 
-        <EngineeringWorkspacePreviewAssembly
-          selectedComponentIdentifier={
-            selectedComponentIdentifier
-          }
+        <directionalLight
+          position={[
+            -3,
+            1.5,
+            -2,
+          ]}
+          intensity={1.2}
         />
+
+        <Suspense fallback={null}>
+          <Bounds
+            fit
+            clip
+            observe
+            margin={1.15}
+          >
+            <CadDerivedEduAfmAssembly />
+          </Bounds>
+        </Suspense>
 
         <Grid
-          args={[16, 16]}
-          position={[0, -0.01, 0]}
-          cellSize={0.5}
-          cellThickness={0.45}
-          sectionSize={2}
-          sectionThickness={0.8}
-          fadeDistance={16}
+          position={[
+            0,
+            -0.24,
+            0,
+          ]}
+          args={[
+            4,
+            4,
+          ]}
+          cellSize={0.05}
+          cellThickness={0.6}
+          cellColor="#c9d5d1"
+          sectionSize={0.25}
+          sectionThickness={1}
+          sectionColor="#9fb3ad"
+          fadeDistance={4}
+          fadeStrength={1}
           infiniteGrid
         />
 
-        <axesHelper args={[1.2]} />
-
         <OrbitControls
-            makeDefault
-            target={[0, 1.1, 0]}
+          makeDefault
+          enableDamping
+          dampingFactor={0.08}
         />
       </Canvas>
     </div>
   );
 }
 
-interface EngineeringWorkspacePreviewAssemblyProps {
-  selectedComponentIdentifier: string;
-}
 
-function EngineeringWorkspacePreviewAssembly({
-  selectedComponentIdentifier,
-}: EngineeringWorkspacePreviewAssemblyProps) {
+function CadDerivedEduAfmAssembly() {
+  const loadedObject = useLoader(
+    OBJLoader,
+    "/demo/edu-afm/edu-afm-cad-derived.obj",
+  );
+
+  const displayObject = useMemo(
+    () => loadedObject.clone(true),
+    [
+      loadedObject,
+    ],
+  );
+
+  useEffect(() => {
+    const defaultHardwareMaterial =
+      new MeshStandardMaterial({
+        color: new Color(
+          "#aeb9b5",
+        ),
+        roughness: 0.58,
+        metalness: 0.22,
+      });
+
+    displayObject.traverse(
+      (
+        sceneObject,
+      ) => {
+        if (
+          sceneObject instanceof Mesh
+        ) {
+          sceneObject.material =
+            defaultHardwareMaterial;
+
+          sceneObject.castShadow = true;
+          sceneObject.receiveShadow = true;
+        }
+      },
+    );
+
+    return () => {
+      defaultHardwareMaterial.dispose();
+    };
+  }, [
+    displayObject,
+  ]);
+
   return (
-    <group>
-      <PreviewComponentMesh
-        componentIdentifier="base"
-        selectedComponentIdentifier={
-          selectedComponentIdentifier
+    <group
+        rotation={[
+            0,
+            0,
+            0,
+        ]}
+        >
+      <primitive
+        object={
+          displayObject as Group
         }
-        position={[0, 0.18, 0]}
-        dimensions={[3.8, 0.36, 2.6]}
-      />
-
-      <PreviewComponentMesh
-        componentIdentifier="stage-x"
-        selectedComponentIdentifier={
-          selectedComponentIdentifier
-        }
-        position={[0, 0.53, 0]}
-        dimensions={[3.0, 0.28, 2.0]}
-      />
-
-      <PreviewComponentMesh
-        componentIdentifier="stage-y"
-        selectedComponentIdentifier={
-          selectedComponentIdentifier
-        }
-        position={[0, 0.83, 0]}
-        dimensions={[2.4, 0.28, 1.55]}
-      />
-
-      <PreviewComponentMesh
-        componentIdentifier="stage-z"
-        selectedComponentIdentifier={
-          selectedComponentIdentifier
-        }
-        position={[0, 1.48, 0]}
-        dimensions={[0.72, 1.0, 0.72]}
-      />
-
-      <PreviewComponentMesh
-        componentIdentifier="cantilever"
-        selectedComponentIdentifier={
-          selectedComponentIdentifier
-        }
-        position={[0.65, 2.05, 0]}
-        dimensions={[1.8, 0.12, 0.28]}
-      />
-
-      <PreviewComponentMesh
-        componentIdentifier="sample-01"
-        selectedComponentIdentifier={
-          selectedComponentIdentifier
-        }
-        position={[0.6, 1.03, 0]}
-        dimensions={[0.8, 0.08, 0.8]}
       />
     </group>
-  );
-}
-
-interface PreviewComponentMeshProps {
-  componentIdentifier: string;
-  selectedComponentIdentifier: string;
-  position: [number, number, number];
-  dimensions: [number, number, number];
-}
-
-function PreviewComponentMesh({
-  componentIdentifier,
-  selectedComponentIdentifier,
-  position,
-  dimensions,
-}: PreviewComponentMeshProps) {
-  const isComponentSelected =
-    componentIdentifier ===
-    selectedComponentIdentifier;
-
-  return (
-    <mesh position={position}>
-      <boxGeometry args={dimensions} />
-
-      <meshStandardMaterial
-        color={
-          isComponentSelected
-            ? "#13aa87"
-            : "#c1ceca"
-        }
-        roughness={0.72}
-        metalness={0.06}
-      />
-    </mesh>
   );
 }

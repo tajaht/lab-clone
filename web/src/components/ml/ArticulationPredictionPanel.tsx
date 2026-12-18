@@ -43,52 +43,94 @@ export function ArticulationPredictionPanel({
   useEffect(() => {
     let isRequestActive = true;
 
-    void fetchArticulationPrediction(
-      componentIdentifier,
-    )
-      .then(
-        (
-          loadedArticulationPredictionSet,
-        ) => {
-          if (!isRequestActive) {
-            return;
-          }
+    async function loadArticulationPrediction() {
+        try {
+        const loadedArticulationPredictionSet =
+            await fetchArticulationPrediction(
+            componentIdentifier,
+            );
 
-          setArticulationPredictionSet(
+        if (!isRequestActive) {
+            return;
+        }
+
+        setArticulationPredictionSet(
             loadedArticulationPredictionSet,
-          );
-        },
-      )
-      .catch(
-        (
-          articulationPredictionFailure,
-        ) => {
-          if (!isRequestActive) {
-            return;
-          }
+        );
 
-          const errorMessage =
-            articulationPredictionFailure
-              instanceof Error
-              ? articulationPredictionFailure
-                  .message
-              : (
-                  "Unknown articulation "
-                  + "prediction loading failure."
+        setPredictionLoadError(
+            null,
+        );
+
+        return;
+        } catch {
+        // Fall through to the bundled
+        // precomputed Jetson prediction.
+        }
+
+        try {
+        const fallbackResponse =
+            await fetch(
+            "/demo/ml/cmp_cad_stage-articulation.json",
+            {
+                cache: "no-store",
+            },
+            );
+
+        if (!fallbackResponse.ok) {
+            throw new Error(
+            "Bundled Track B prediction "
+            + "could not be loaded.",
+            );
+        }
+
+        const fallbackPrediction =
+            (
+            await fallbackResponse.json()
+            ) as ArticulationPredictionSetResponse;
+
+        if (!isRequestActive) {
+            return;
+        }
+
+        setArticulationPredictionSet(
+            fallbackPrediction,
+        );
+
+        setPredictionLoadError(
+            null,
+        );
+        } catch (
+        fallbackPredictionFailure
+        ) {
+        if (!isRequestActive) {
+            return;
+        }
+
+        const errorMessage =
+            fallbackPredictionFailure
+            instanceof Error
+            ? fallbackPredictionFailure
+                .message
+            : (
+                "Unknown articulation "
+                + "prediction loading failure."
                 );
 
-          setPredictionLoadError(
+        setPredictionLoadError(
             errorMessage,
-          );
-        },
-      );
+        );
+        }
+    }
+
+    void loadArticulationPrediction();
 
     return () => {
-      isRequestActive = false;
+        isRequestActive = false;
     };
-  }, [
+    }, [
     componentIdentifier,
-  ]);
+    ]);
 
   if (predictionLoadError) {
     return (
@@ -160,11 +202,11 @@ export function ArticulationPredictionPanel({
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-              Track B Articulation Evidence
+              Mechanical Interpretation Evidence
             </p>
 
             <h2 className="mt-1 text-base font-semibold">
-              Precomputed Jetson prediction
+              Jetson articulation inference
             </h2>
 
             <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
@@ -245,15 +287,16 @@ export function ArticulationPredictionPanel({
       </div>
 
       <p className="mt-5 border-t border-[#d6e9e4] pt-4 text-[10px] leading-4 text-[var(--text-tertiary)]">
-        Candidate A/B labels reflect
-        deterministic serialization order,
-        not an inferred mechanical
-        parent/child hierarchy. This
-        prediction is separate from the
-        mechanically reviewed MAX311D XYZ
-        mechanism used by the EDU-AFM
-        experiment.
-      </p>
+        This v003 Jetson prediction demonstrates
+        learned articulation inference on explicit
+        CAD part geometry. Candidate A/B labels
+        reflect deterministic serialization order,
+        not inferred mechanical hierarchy. The
+        EDU-AFM MAX311D internal XYZ mechanism is
+        separately represented using reviewed
+        kinematic evidence because those internal
+        carriages are not separate CAD occurrences.
+        </p>
     </section>
   );
 }

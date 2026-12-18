@@ -1,0 +1,15 @@
+{
+  "component_id": "cmp_cad_stage",
+  "predictions": [
+    {
+      "parent_part": "part_0000",
+      "child_part": "part_0001",
+      "joint_type": "prismatic",
+      "axis": null,
+      "axis_coordinate_frame": null,
+      "confidence": 0.9545302987098694,
+      "model_name": "articulation_baseline_symmetric_v003",
+      "checkpoint": "articulation_baseline_symmetric_v003_best.pt"
+    }
+  ]
+}
