@@ -29,6 +29,7 @@ from labclone.capabilities.afm.result import (
 )
 from labclone.capabilities.afm.sample import (
     AFMSampleState,
+    create_polymer_blend_afm_sample_state,
     create_step_edge_afm_sample_state,
     create_uniform_afm_sample_state,
 )
@@ -48,6 +49,7 @@ __all__ = [
     "AFMRasterScanResult",
     "AFMRasterScientificResult",
     "AFMSampleState",
+    "create_polymer_blend_afm_sample_state",
     "FirstOrderZScanner",
     "PIDController",
     "SinglePointAFMForceFeedbackResult",
